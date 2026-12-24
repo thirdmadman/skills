@@ -1,0 +1,52 @@
+# Information architecture
+
+## Three layers, one page
+
+- **Answer:** the strongest grounded conclusion, key comparison, or mechanism in the opening
+  viewport. Prefer a specific user-facing headline rather than "Report", a giant cover, or a
+  duplicate subtitle. If there is no supported single conclusion, surface the central question and
+  alternatives rather than fabricate a winner.
+- **Understanding:** use one primary diagram or comparison directly supporting the takeaway. Add
+  subsequent figures only as they establish a new fact or illuminate a different part. Put the claim
+  and qualifications next to the evidence; a reader should not hunt for the explanation.
+- **Detail on demand:** put long proof, optional derivations, logs, full file lists, citations with
+  extensive descriptions, and exhaustive supporting tables in contextually labeled disclosures. The
+  source list itself should stay findable and generally visible; long source excerpts can unfold.
+
+This combines inverted-pyramid ordering with progressive disclosure. Avoid making the user click to
+discover basic meaning. Two disclosure nesting levels maximum; use adjacent independent disclosures
+rather than deeply nesting. Allow more than one open when comparisons matter. Name each disclosure
+specifically, e.g. "Why the retry multiplies requests" instead of "Read more". A closed disclosure
+should have enough visible context to explain its purpose.
+
+## Evidence and context
+
+- Derive content from the user's question, the relevant conversation and authorized sources. Retain
+  the latest decisions and report contradictions, material missing facts, and changed assumptions
+  when they affect the answer.
+- Distinguish observed fact, hypothesis, illustrative example and recommendation with words (not
+  only color). Use an explicit "not measured" or "unknown", never a fictional zero. Preserve ranges,
+  units, numerator/denominator, date, scope and caveats. Avoid claiming causation from mere
+  correlation.
+- Put source markers next to claims and link to a final Sources section or the corresponding local
+  file reference. Show the title/path and relevant line, date, or section when known. Do not create
+  fictional evidence or make unverified links look verified. Optional long raw evidence may be
+  folded, but material evidence remains visible.
+- If using excerpts of code/logs, preserve significant indentation and characters as escaped text.
+  Prefer an informative excerpt plus a disclosed longer excerpt instead of entire files.
+- Avoid arbitrary counts, invented severity scores, decorative badges or placeholders in the final
+  document. A metric card needs a measured value and context. A bar needs a meaningful comparable
+  quantity.
+- No duplicate summary in chat. Use the page to carry the full answer.
+
+## Microcopy and editorial density
+
+Use headings that communicate meaning, short paragraphs, direct labels, consistent units and
+readable sentences. Replace a redundant paragraph with a figure only if the figure clarifies it. Use
+bullets for discrete points and a prose paragraph for nuance. Never force all content into
+equal-sized cards. Show conclusions before explanations, not before necessary cautions.
+
+Use the reader's vocabulary. A disclosure label should predict what opens. Controls should say what
+they change. Keep interaction optional for understanding unless the user explicitly requests an
+interactive model. A long page benefits from a short anchor TOC, not a permanently large mobile
+header.
