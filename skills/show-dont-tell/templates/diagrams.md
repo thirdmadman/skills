@@ -4,6 +4,16 @@ Use with base.md. Prefer flexible HTML for labeled process nodes and grouped arc
 for genuine spatial relationships. Draw the mechanism, not just category names. All examples are
 shape/structure demonstrations, not facts.
 
+## Contents
+
+- Linear process, timeline, hierarchy and SVG relationship
+- Branching decision flow
+- Cycle and feedback loop
+- Parallel process paths
+- Stepper and status timeline
+- Two-lane sequence
+- Annotated explanation and cutaway
+
 ## CSS
 
 ```css
@@ -314,3 +324,638 @@ Invent a new form when it conveys the mechanism better. Use a labeled shape for 
 changing color, and keep a caption near it. For functional animation, keep an explicit play/step
 control if it helps; don't hide final information or animate indefinitely. Do not treat an animation
 as a quantitative simulation unless explicitly requested and backed by defined rules.
+
+## Branching decision flow
+
+Use a decision question plus labeled alternatives, not an unlabeled fan-out. Each path has an
+explicit condition and outcome. A flexible HTML layout reflows from a split on wide screens to
+independently readable branches on phones. Keep the branch labels visible in both modes. For deeper
+trees repeat the pattern or choose fit-for-purpose SVG connectors; avoid a huge fixed canvas.
+
+```css
+.sd-decision-tree {
+  display: grid;
+  gap: 0;
+  justify-items: center;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+.sd-decision-tree > .sd-node {
+  width: min(100%, 24rem);
+}
+.sd-decision-point {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--r2);
+  padding: var(--s3) var(--s4);
+  font-weight: 700;
+  text-align: center;
+  width: min(100%, 24rem);
+}
+.sd-branch-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+}
+.sd-branch {
+  display: grid;
+  justify-items: stretch;
+  gap: var(--s2);
+  min-width: 0;
+  align-content: start;
+}
+.sd-edge-label {
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-align: center;
+  color: var(--muted);
+}
+.sd-branch .sd-node[data-status="ok"] {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.sd-branch .sd-node[data-status="warn"] {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+.sd-down {
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.2;
+  font-size: 1.25rem;
+  padding-block: 0.25rem;
+}
+@media (min-width: 40rem) {
+  .sd-branch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: relative;
+    padding-top: var(--s3);
+  }
+  .sd-branch-grid::before {
+    content: "";
+    position: absolute;
+    top: 0.25rem;
+    left: 25%;
+    right: 25%;
+    border-top: 1px solid var(--border);
+  }
+}
+```
+
+```html
+<figure class="sd-surface">
+  <div class="sd-decision-tree">
+    <div class="sd-node"><strong>Receive request</strong></div>
+    <div class="sd-down" aria-hidden="true">↓</div>
+    <div class="sd-decision-point">Is the request valid?</div>
+    <div class="sd-down" aria-hidden="true">↓</div>
+    <div class="sd-branch-grid">
+      <div class="sd-branch">
+        <span class="sd-edge-label">Yes · valid</span>
+        <div class="sd-node" data-status="ok">
+          <strong>Process request</strong>
+          <p>Return the result.</p>
+        </div>
+      </div>
+      <div class="sd-branch">
+        <span class="sd-edge-label">No · invalid</span>
+        <div class="sd-node" data-status="warn">
+          <strong>Reject input</strong>
+          <p>Return validation feedback.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    Illustrative branching control flow. The two routes are mutually exclusive.
+  </figcaption>
+</figure>
+```
+
+## Cycle and feedback loop
+
+Use the shared node CSS at the top of this file and the .sd-down arrow style from the branching
+decision flow section.
+
+When the mechanism is genuinely iterative, show the return edge, not just an ordered list. The line
+with its label must state what causes another iteration. For a short loop, a vertical stack and a
+feedback arc works even at 320 px without reducing text. A spatial SVG is useful for radial cycles;
+use it only when the actual relationships are clearer that way.
+
+```css
+.sd-cycle {
+  max-width: 27rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(3.75rem, 0.27fr);
+  gap: var(--s2);
+  align-items: stretch;
+}
+.sd-cycle-main {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+.sd-return-edge {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--accent);
+  border-inline-start: 0;
+  border-radius: 0 var(--r2) var(--r2) 0;
+  color: var(--accent);
+  font-size: 0.875rem;
+  text-align: center;
+  padding: var(--s1);
+  margin-block: 1rem;
+}
+.sd-return-edge span:first-child {
+  font-size: 1.25rem;
+}
+```
+
+```html
+<figure class="sd-surface">
+  <div class="sd-cycle">
+    <div class="sd-cycle-main">
+      <div class="sd-node">
+        <strong>Measure</strong>
+        <p>Record the baseline.</p>
+      </div>
+      <div class="sd-down" aria-hidden="true">↓</div>
+      <div class="sd-node sd-node--focus">
+        <strong>Adjust</strong>
+        <p>Change the relevant parameter.</p>
+      </div>
+      <div class="sd-down" aria-hidden="true">↓</div>
+      <div class="sd-node">
+        <strong>Evaluate</strong>
+        <p>Compare the new measurement.</p>
+      </div>
+    </div>
+    <div class="sd-return-edge">
+      <span aria-hidden="true">↰</span><strong>Repeat if needed</strong>
+    </div>
+  </div>
+  <figcaption>
+    Illustrative feedback loop: evaluation leads back to measurement when further adjustment is
+    needed.
+  </figcaption>
+</figure>
+```
+
+## Parallel process paths
+
+Use the shared node and connector CSS at the top of this file and the .sd-down arrow style from the
+branching decision flow section.
+
+Two or more concurrent activities followed by a join are distinct from mutually exclusive decision
+branches. Label the fork and join, and do not imply synchronization when it is absent. Use
+independent lanes in source order on mobile. This layout may also hold different perspectives on one
+event when explicitly labeled as such.
+
+```css
+.sd-fork-join {
+  display: grid;
+  gap: 0;
+  justify-items: center;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+.sd-fork-join > .sd-node {
+  width: min(100%, 24rem);
+}
+.sd-parallel-lanes {
+  display: grid;
+  width: 100%;
+  gap: var(--s3);
+  grid-template-columns: minmax(0, 1fr);
+}
+.sd-parallel-lane {
+  display: grid;
+  gap: var(--s2);
+  border: 1px dashed var(--border);
+  border-radius: var(--r2);
+  padding: var(--s3);
+  min-width: 0;
+  align-content: start;
+}
+.sd-parallel-lane h3 {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+@media (min-width: 40rem) {
+  .sd-parallel-lanes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+```
+
+```html
+<figure class="sd-surface">
+  <div class="sd-fork-join">
+    <div class="sd-node"><strong>Start review</strong></div>
+    <div class="sd-connector"><span>Start both paths</span><span aria-hidden="true">↓</span></div>
+    <div class="sd-parallel-lanes">
+      <div class="sd-parallel-lane">
+        <h3>Path A · quality</h3>
+        <div class="sd-node">Run checks</div>
+        <div class="sd-down" aria-hidden="true">↓</div>
+        <div class="sd-node">Collect results</div>
+      </div>
+      <div class="sd-parallel-lane">
+        <h3>Path B · documentation</h3>
+        <div class="sd-node">Review changes</div>
+        <div class="sd-down" aria-hidden="true">↓</div>
+        <div class="sd-node">Prepare notes</div>
+      </div>
+    </div>
+    <div class="sd-connector">
+      <span>Wait for both paths</span><span aria-hidden="true">↓</span>
+    </div>
+    <div class="sd-node sd-node--focus"><strong>Combine review findings</strong></div>
+  </div>
+  <figcaption>Illustrative parallel process with a synchronization point.</figcaption>
+</figure>
+```
+
+## Stepper and status timeline
+
+A stepper shows progress through a known ordered sequence; a timeline shows what happened when. Do
+not substitute a progress indicator for chronological evidence. Distinguish done, current, planned
+and blocked using visible words as well as color. Display even gaps only as an ordinal sequence, not
+an elapsed-time scale.
+
+```css
+.sd-stepper {
+  display: grid;
+  list-style: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  margin: 0;
+}
+.sd-stepper li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: var(--s3);
+  align-items: start;
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding-bottom: var(--s3);
+}
+.sd-stepper li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1rem - 1px);
+  width: 2px;
+  top: 2rem;
+  bottom: 0;
+  background: var(--border);
+}
+.sd-step-dot {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.sd-stepper .sd-step-body {
+  min-width: 0;
+}
+.sd-stepper [data-state="done"] .sd-step-dot {
+  color: var(--ok);
+  background: var(--ok-soft);
+  border-color: var(--ok);
+}
+.sd-stepper [data-state="current"] .sd-step-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.sd-stepper [data-state="blocked"] .sd-step-dot {
+  background: var(--risk-soft);
+  color: var(--risk);
+  border-color: var(--risk);
+}
+.sd-timeline > li[data-state="done"]::before {
+  background: var(--ok);
+}
+.sd-timeline > li[data-state="pending"]::before {
+  background: var(--warn);
+}
+.sd-timeline > li[data-state="blocked"]::before {
+  background: var(--risk);
+}
+.sd-timeline > li[data-state="planned"]::before {
+  background: var(--surface);
+  border: 2px solid var(--muted);
+}
+@media (min-width: 48rem) {
+  .sd-stepper {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-columns: none;
+    gap: var(--s3);
+  }
+  .sd-stepper li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--s2);
+    padding-bottom: 0;
+  }
+  .sd-stepper li:not(:last-child)::after {
+    top: calc(1rem - 1px);
+    left: 2.5rem;
+    right: 0;
+    bottom: auto;
+    height: 2px;
+    width: auto;
+  }
+}
+```
+
+```html
+<ol class="sd-stepper">
+  <li data-state="done">
+    <span class="sd-step-dot" aria-hidden="true">✓</span>
+    <div class="sd-step-body">
+      <strong>Plan</strong>
+      <p class="sd-small">Complete</p>
+    </div>
+  </li>
+  <li data-state="current" aria-current="step">
+    <span class="sd-step-dot" aria-hidden="true">2</span>
+    <div class="sd-step-body">
+      <strong>Implement</strong>
+      <p class="sd-small">In progress</p>
+    </div>
+  </li>
+  <li>
+    <span class="sd-step-dot" aria-hidden="true">3</span>
+    <div class="sd-step-body">
+      <strong>Validate</strong>
+      <p class="sd-small">Planned</p>
+    </div>
+  </li>
+</ol>
+```
+
+```html
+<figure>
+  <ol class="sd-timeline">
+    <li data-state="done">
+      <time datetime="2026-01-01">1 Jan</time><strong>Baseline confirmed</strong>
+      <p class="sd-small">Completed.</p>
+    </li>
+    <li data-state="pending">
+      <time datetime="2026-01-08">8 Jan</time><strong>Fix prepared</strong>
+      <p class="sd-small">Deployment not verified.</p>
+    </li>
+    <li data-state="planned">
+      <time datetime="2026-01-20">20 Jan · planned</time><strong>Review outcome</strong>
+      <p class="sd-small">Pending measurement.</p>
+    </li>
+  </ol>
+  <figcaption>
+    Illustrative status timeline; spacing encodes order rather than elapsed time.
+  </figcaption>
+</figure>
+```
+
+## Two-lane sequence
+
+For interaction between actors, align events in shared steps rather than drawing independent
+timelines that obscure their relationship. Desktop has lanes for the actors; mobile groups the same
+information by step in source order. If exact timing is relevant, label dates or times and avoid
+implying equal intervals. The component is a structured sequence, not a time-scaled chart.
+
+```css
+.sd-swimlane {
+  display: grid;
+  gap: var(--s2);
+}
+.sd-swimlane-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
+  border-bottom: 1px solid var(--border);
+  padding-block: var(--s2);
+}
+.sd-swimlane-step > * {
+  min-width: 0;
+}
+.sd-swimlane-step > h3 {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.sd-lane-event {
+  padding: var(--s3);
+  background: var(--surface-muted);
+  border-radius: var(--r1);
+}
+.sd-lane-event[data-active="true"] {
+  border-inline-start: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+.sd-lane-event strong {
+  display: block;
+}
+@media (min-width: 48rem) {
+  .sd-swimlane-step {
+    grid-template-columns: minmax(5rem, 0.55fr) repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+```
+
+```html
+<figure class="sd-surface">
+  <div class="sd-swimlane">
+    <div class="sd-swimlane-step">
+      <h3>1 · Request</h3>
+      <div class="sd-lane-event" data-active="true">
+        <span class="sd-small">Client</span><strong>Sends data to service</strong>
+      </div>
+      <div class="sd-lane-event">
+        <span class="sd-small">Service</span><strong>Receives request</strong>
+      </div>
+    </div>
+    <div class="sd-swimlane-step">
+      <h3>2 · Process</h3>
+      <div class="sd-lane-event">
+        <span class="sd-small">Client</span><strong>Waits for response</strong>
+      </div>
+      <div class="sd-lane-event" data-active="true">
+        <span class="sd-small">Service</span><strong>Validates and processes</strong>
+      </div>
+    </div>
+    <div class="sd-swimlane-step">
+      <h3>3 · Response</h3>
+      <div class="sd-lane-event">
+        <span class="sd-small">Client</span><strong>Receives result</strong>
+      </div>
+      <div class="sd-lane-event" data-active="true">
+        <span class="sd-small">Service</span><strong>Returns result to client</strong>
+      </div>
+    </div>
+  </div>
+  <figcaption>
+    Illustrative request–response interaction; step order is not a duration scale.
+  </figcaption>
+</figure>
+```
+
+## Annotated explanation and cutaway
+
+For conceptual or nontechnical explanations, a drawing can carry the actual mechanism. Show
+meaningful shapes and relationships, not a sequence of labeled generic boxes. Put short annotation
+numbers on the figure and matching explanation labels alongside it; use this only when the
+annotations refer to real parts. Keep SVG text readable and put long explanations outside.
+
+The example is an original, simplified schematic of a filter separating larger particles from
+smaller ones; it is not a measured claim about any particular physical filter. Adapt the shapes to
+the actual phenomenon, or draw a different arrangement.
+
+```css
+.sd-annotated {
+  display: grid;
+  gap: var(--s3);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.sd-annotated > * {
+  min-width: 0;
+}
+.sd-annotated svg {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+.sd-annotations {
+  list-style: none;
+  display: grid;
+  gap: var(--s3);
+  padding: 0;
+  margin: 0;
+}
+.sd-annotations li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: var(--s2);
+  align-items: start;
+  margin: 0;
+}
+.sd-annotation-number {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+@media (min-width: 40rem) {
+  .sd-annotated {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+```
+
+```html
+<figure class="sd-surface">
+  <div class="sd-annotated">
+    <svg
+      viewBox="0 0 240 185"
+      role="img"
+      aria-label="Large particles are retained by a barrier with small openings; smaller particles can pass downward"
+    >
+      <title>Illustrative size-selective filter</title>
+      <rect
+        x="14"
+        y="14"
+        width="212"
+        height="146"
+        rx="8"
+        fill="var(--surface-muted)"
+        stroke="var(--border)"
+      />
+      <g fill="var(--accent)">
+        <circle cx="70" cy="48" r="11" />
+        <circle cx="148" cy="64" r="13" />
+        <circle cx="112" cy="43" r="4" />
+        <circle cx="202" cy="38" r="4" />
+        <circle cx="101" cy="127" r="4" />
+        <circle cx="202" cy="138" r="4" />
+      </g>
+      <g fill="var(--muted)">
+        <rect x="15" y="94" width="38" height="10" rx="2" />
+        <rect x="63" y="94" width="38" height="10" rx="2" />
+        <rect x="111" y="94" width="38" height="10" rx="2" />
+        <rect x="159" y="94" width="38" height="10" rx="2" />
+        <rect x="207" y="94" width="18" height="10" rx="2" />
+      </g>
+      <path
+        d="M202 50V85M198 80L202 85L206 80M106 110V120M102 116L106 120L110 116"
+        stroke="var(--accent)"
+        stroke-width="2"
+        fill="none"
+        stroke-linejoin="round"
+      />
+      <g fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5">
+        <circle cx="35" cy="37" r="10" />
+        <circle cx="33" cy="99" r="10" />
+        <circle cx="35" cy="139" r="10" />
+      </g>
+      <g
+        fill="var(--accent)"
+        text-anchor="middle"
+        font-size="13"
+        font-weight="700"
+        font-family="var(--body)"
+      >
+        <text x="35" y="42">1</text>
+        <text x="33" y="104">2</text>
+        <text x="35" y="144">3</text>
+      </g>
+    </svg>
+    <ol class="sd-annotations">
+      <li>
+        <span class="sd-annotation-number">1</span>
+        <div>
+          <strong>Mixed particles</strong>
+          <p class="sd-small">Different particle sizes enter the filter.</p>
+        </div>
+      </li>
+      <li>
+        <span class="sd-annotation-number">2</span>
+        <div>
+          <strong>Barrier</strong>
+          <p class="sd-small">Openings retain particles that cannot fit through.</p>
+        </div>
+      </li>
+      <li>
+        <span class="sd-annotation-number">3</span>
+        <div>
+          <strong>Filtered output</strong>
+          <p class="sd-small">Smaller particles can pass.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+  <figcaption>
+    Schematic overview of size-selective filtration; other filtration mechanisms may differ.
+  </figcaption>
+</figure>
+```

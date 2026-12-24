@@ -5,6 +5,16 @@ are illustrative; replace with supported data, labels, units, scaling, source an
 are no numbers, do not fabricate a graph. Use [visualization.md](../references/visualization.md) for
 choosing a form.
 
+## Contents
+
+- Horizontal bars, line chart, proportions and matrix
+- Column chart
+- Donut chart
+- Dot and range plot
+- Diverging bars
+- Bullet chart
+- Compact inline bars and chart annotations
+
 ## CSS (copy only needed rules)
 
 ```css
@@ -294,3 +304,425 @@ takeaway. Colors here represent ordinal categories, not measured quantities.
 
 Use a different scale or numeric labels for true measured heatmaps. Do not use severity colors for
 arbitrary series where no semantic ordering exists.
+
+## Column chart
+
+Use columns for discrete, preferably ordered periods or short category labels. Use a common zero
+baseline. Choose horizontal bars for longer labels. Give numbers as text outside the marks so they
+stay readable for small and zero values. Here the scale is 0–100 and each column height is its value
+as a percentage of the common maximum; all values are illustrative.
+
+```css
+.sd-columns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--s2);
+  align-items: end;
+}
+.sd-column {
+  display: grid;
+  grid-template-rows: 1.5rem 8rem auto;
+  gap: 0.25rem;
+  text-align: center;
+  min-width: 0;
+  font-size: 0.875rem;
+}
+.sd-column-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.sd-column-track {
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--border);
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0 calc(25% - 1px),
+    var(--border) calc(25% - 1px) 25%
+  );
+}
+.sd-column-fill {
+  width: min(100%, 3rem);
+  margin-inline: auto;
+  height: calc(var(--v) * 1%);
+  border-radius: 4px 4px 0 0;
+  background: var(--series, var(--accent));
+}
+```
+
+```html
+<figure class="sd-chart">
+  <h3>Weekly requests</h3>
+  <p class="sd-small">Illustrative · 0–100 requests, equal time periods.</p>
+  <div class="sd-columns">
+    <div class="sd-column">
+      <span class="sd-column-value">25</span>
+      <div class="sd-column-track"><div class="sd-column-fill" style="--v:25"></div></div>
+      <span>W1</span>
+    </div>
+    <div class="sd-column">
+      <span class="sd-column-value">50</span>
+      <div class="sd-column-track"><div class="sd-column-fill" style="--v:50"></div></div>
+      <span>W2</span>
+    </div>
+    <div class="sd-column">
+      <span class="sd-column-value">75</span>
+      <div class="sd-column-track"><div class="sd-column-fill" style="--v:75"></div></div>
+      <span>W3</span>
+    </div>
+    <div class="sd-column">
+      <span class="sd-column-value">100</span>
+      <div class="sd-column-track"><div class="sd-column-fill" style="--v:100"></div></div>
+      <span>W4</span>
+    </div>
+  </div>
+  <figcaption>In this example, requests quadrupled from W1 to W4.</figcaption>
+</figure>
+```
+
+For many categories, use responsive small multiples or horizontal bars rather than crowding the
+columns into a narrow device. If you add multiple series, use shared scales and a visible legend.
+
+## Donut chart
+
+An alternative to a stacked bar for a small number of parts of a whole. Use a visible total and
+adjacent labels; avoid disconnected tiny slices. Each interval in the conic gradient must match the
+cumulative percentages exactly. The chart works without JavaScript or external assets. Use the
+legend CSS from the first chart section along with this pattern.
+
+```css
+.sd-donut-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s3);
+}
+.sd-donut {
+  width: min(100%, 10rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  background: var(--segments);
+}
+.sd-donut-hole {
+  width: 68%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface);
+  display: grid;
+  align-content: center;
+  text-align: center;
+}
+.sd-donut-hole strong {
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.sd-donut-hole span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.sd-donut-layout .sd-legend {
+  display: grid;
+  gap: var(--s2);
+}
+@media (min-width: 36rem) {
+  .sd-donut-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+```
+
+```html
+<figure class="sd-chart">
+  <h3>Response outcomes</h3>
+  <div class="sd-donut-layout">
+    <div
+      class="sd-donut"
+      style="--segments:conic-gradient(var(--ok) 0% 70%, var(--warn) 70% 90%, var(--risk) 90% 100%)"
+      role="img"
+      aria-label="Of 100 responses: 70 successful, 20 retried, 10 failed"
+    >
+      <div class="sd-donut-hole" aria-hidden="true"><strong>100</strong><span>responses</span></div>
+    </div>
+    <ul class="sd-legend">
+      <li><span class="sd-swatch" style="--series:var(--ok)"></span>Successful · 70%</li>
+      <li><span class="sd-swatch" style="--series:var(--warn)"></span>Retried · 20%</li>
+      <li><span class="sd-swatch" style="--series:var(--risk)"></span>Failed · 10%</li>
+    </ul>
+  </div>
+  <figcaption>Illustrative data; each response belongs to one of the three categories.</figcaption>
+</figure>
+```
+
+## Dot and range plot
+
+Use a shared horizontal scale to show observations, before/after points or bounded ranges. Unlike
+bars, dots emphasize position rather than magnitude from zero. State both scale ends; each
+percentage position is (value - minAxis) / (maxAxis - minAxis) × 100. A range line needs a
+meaningful interval, not a fabricated error bar. This example uses a 0–100 ms scale, illustrative
+ranges.
+
+```css
+.sd-range-plot {
+  display: grid;
+  gap: var(--s3);
+}
+.sd-range-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s2);
+  align-items: center;
+  min-width: 0;
+}
+.sd-range-item strong {
+  font-variant-numeric: tabular-nums;
+}
+.sd-range-track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 1rem;
+  margin-inline: 0.4rem;
+  background: linear-gradient(var(--border), var(--border)) center / 100% 2px no-repeat;
+}
+.sd-range-interval {
+  position: absolute;
+  left: var(--from);
+  width: calc(var(--to) - var(--from));
+  top: 50%;
+  height: 0.3rem;
+  background: var(--accent);
+  transform: translateY(-50%);
+  border-radius: 999px;
+}
+.sd-range-dot {
+  position: absolute;
+  left: var(--point);
+  top: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  transform: translate(-50%, -50%);
+}
+.sd-axis-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+```
+
+```html
+<figure class="sd-chart">
+  <h3>Observed durations by method</h3>
+  <div class="sd-range-plot">
+    <div class="sd-range-item">
+      <span>Method A</span><strong>20–50 ms</strong>
+      <div class="sd-range-track" aria-hidden="true">
+        <span class="sd-range-interval" style="--from:20%;--to:50%"></span
+        ><span class="sd-range-dot" style="--point:35%"></span>
+      </div>
+      <p class="sd-small">Median: 35 ms</p>
+    </div>
+    <div class="sd-range-item">
+      <span>Method B</span><strong>35–90 ms</strong>
+      <div class="sd-range-track" aria-hidden="true">
+        <span class="sd-range-interval" style="--from:35%;--to:90%"></span
+        ><span class="sd-range-dot" style="--point:60%"></span>
+      </div>
+      <p class="sd-small">Median: 60 ms</p>
+    </div>
+    <div class="sd-axis-ends"><span>0 ms</span><span>100 ms</span></div>
+  </div>
+  <figcaption>Illustrative minimum–maximum intervals; the dot represents the median.</figcaption>
+</figure>
+```
+
+For a dot-only comparison, omit the interval span and use one dot with its exact value per row.
+
+## Diverging bars
+
+Show signed changes or deviations around a **shared zero**, with equal positive and negative axis
+extent. Set the magnitude percentage relative to the maximum absolute axis value, not the largest
+positive bar alone. Use semantic colors only when a sign really represents an outcome.
+
+```css
+.sd-diverging {
+  display: grid;
+  gap: var(--s3);
+}
+.sd-div-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s2);
+  min-width: 0;
+}
+.sd-div-row strong {
+  font-variant-numeric: tabular-nums;
+}
+.sd-div-track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 1.25rem;
+  background: var(--surface-muted);
+  border-radius: 4px;
+}
+.sd-div-track::before {
+  position: absolute;
+  content: "";
+  inset-block: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--muted);
+}
+.sd-div-fill {
+  position: absolute;
+  height: 70%;
+  top: 15%;
+  width: calc(var(--magnitude) * 0.5%);
+  background: var(--series, var(--accent));
+  border-radius: 2px;
+}
+.sd-div-fill[data-direction="negative"] {
+  right: 50%;
+}
+.sd-div-fill[data-direction="positive"] {
+  left: 50%;
+}
+.sd-div-axis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.sd-div-axis span:nth-child(2) {
+  text-align: center;
+}
+.sd-div-axis span:last-child {
+  text-align: end;
+}
+```
+
+```html
+<figure class="sd-chart">
+  <h3>Change in processing time</h3>
+  <div class="sd-diverging">
+    <div class="sd-div-row">
+      <span>Parser</span><strong>−30 ms</strong>
+      <div class="sd-div-track" aria-hidden="true">
+        <div
+          class="sd-div-fill"
+          data-direction="negative"
+          style="--magnitude:60;--series:var(--ok)"
+        ></div>
+      </div>
+    </div>
+    <div class="sd-div-row">
+      <span>Validation</span><strong>+15 ms</strong>
+      <div class="sd-div-track" aria-hidden="true">
+        <div
+          class="sd-div-fill"
+          data-direction="positive"
+          style="--magnitude:30;--series:var(--risk)"
+        ></div>
+      </div>
+    </div>
+    <div class="sd-div-axis"><span>−50 ms</span><span>0</span><span>+50 ms</span></div>
+  </div>
+  <figcaption>
+    Illustrative changes relative to the same baseline; less processing time is better here.
+  </figcaption>
+</figure>
+```
+
+## Bullet chart
+
+Use the .sd-axis-ends style from the dot/range plot section to label the scale.
+
+Use a compact horizontal benchmark chart when one measurement must be compared to a real target. The
+dark bar is the measured value; the vertical marker is the target. The light track represents the
+full stated scale, not implicit acceptable performance. Add threshold bands only when their
+boundaries are explicitly defined. Do not confuse completion percentage with a target.
+
+```css
+.sd-bullet {
+  display: grid;
+  gap: var(--s2);
+}
+.sd-bullet-track {
+  height: 1.5rem;
+  position: relative;
+  background: var(--surface-muted);
+  border-radius: 3px;
+}
+.sd-bullet-value {
+  position: absolute;
+  top: 25%;
+  height: 50%;
+  width: var(--actual);
+  background: var(--accent);
+  border-radius: 2px;
+}
+.sd-bullet-target {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  left: var(--target);
+  width: 2px;
+  background: var(--text);
+}
+```
+
+```html
+<figure class="sd-chart">
+  <h3>Test coverage vs. target</h3>
+  <div class="sd-bullet">
+    <div class="sd-cluster">
+      <strong>72% actual</strong><span class="sd-small">85% target</span>
+    </div>
+    <div class="sd-bullet-track" aria-hidden="true">
+      <span class="sd-bullet-value" style="--actual:72%"></span>
+      <span class="sd-bullet-target" style="--target:85%"></span>
+    </div>
+    <div class="sd-axis-ends"><span>0%</span><span>100%</span></div>
+  </div>
+  <figcaption>13 percentage points below the illustrative target.</figcaption>
+</figure>
+```
+
+## Compact inline bars and chart annotations
+
+For an audit or short ranking, a single row can carry a name, bar and precise value. Use the
+horizontal bar classes from the first section; a card wrapper is optional. Add a brief contextual
+label under the category, instead of hiding it at smaller widths.
+
+```html
+<div class="sd-bars">
+  <div class="sd-bar-row">
+    <span
+      ><strong>Search</strong
+      ><span class="sd-small" style="display:block">Primary route</span></span
+    >
+    <span class="sd-bar-value">80 ms</span>
+    <div class="sd-bar-track"><div class="sd-bar-fill" style="--v:80"></div></div>
+  </div>
+  <div class="sd-bar-row">
+    <span
+      ><strong>Cache</strong
+      ><span class="sd-small" style="display:block">Fallback route</span></span
+    >
+    <span class="sd-bar-value">20 ms</span>
+    <div class="sd-bar-track"><div class="sd-bar-fill" style="--v:20"></div></div>
+  </div>
+</div>
+<p class="sd-small">Illustrative durations on a common 0–100 ms scale.</p>
+```
+
+If a chart is the primary explanation, let it occupy the broad region of a split layout; place a
+small evidence block with one or two key labels alongside it. On mobile, the labels and exact values
+remain visible in normal reading order. Avoid a redundant paragraph restating every mark.

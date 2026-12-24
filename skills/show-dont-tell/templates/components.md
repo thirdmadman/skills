@@ -15,6 +15,11 @@ and explanations are not placeholders to display.
 6. Tables
 7. Sources, TOC
 8. Optional navigation controls
+9. Metric variations: trend, progress, radial and before/after
+10. Finding, status and evidence cards
+11. Aligned feature cards and Do/Don't panels
+12. Status summaries and action lists
+13. Claim and evidence / misconception patterns
 
 ## CSS
 
@@ -55,6 +60,11 @@ and explanations are not placeholders to display.
   color: var(--accent);
   font-size: 0.875rem;
   font-weight: 650;
+}
+.sd-status--pill {
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  overflow-wrap: anywhere;
 }
 .sd-status[data-status="ok"] {
   background: var(--ok-soft);
@@ -239,7 +249,9 @@ major caveats or decisions.
 ## Comparison and before/after
 
 Keep identical categories in identical order; make differences explicit. Use a table or aligned bars
-for many metrics. Mobile stacks without changing meaning.
+for many metrics. Mobile stacks without changing meaning. The minimal pair below is a fallback for
+very short qualitative differences. For a substantive decision, use the aligned feature,
+before/after, or trade-off patterns further down, instead of two prose-heavy cards.
 
 ```html
 <div class="sd-compare">
@@ -369,4 +381,647 @@ the switched panels. Do not add controls if static comparison is clearer.
     group.hidden = false;
   })();
 </script>
+```
+
+## Metric variations
+
+Choose from these distinct arrangements according to the type of evidence. Do not turn arbitrary
+observations into metrics. Show the value, unit, denominator or comparison period when relevant. Use
+the same scale for any sparklines compared visually. A trend arrow is a direction, not automatically
+good or bad: select its semantic color based on the actual outcome.
+
+### CSS for metric variants
+
+```css
+.sd-kpi {
+  display: grid;
+  gap: var(--s2);
+  align-content: start;
+  min-width: 0;
+}
+.sd-kpi strong.sd-emphasis {
+  display: block;
+}
+.sd-kpi-label {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.sd-delta {
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 0.875rem;
+}
+.sd-delta[data-status="ok"] {
+  color: var(--ok);
+}
+.sd-delta[data-status="risk"] {
+  color: var(--risk);
+}
+.sd-spark {
+  display: block;
+  width: 100%;
+  height: 3.25rem;
+}
+.sd-progress {
+  width: 100%;
+  height: 0.625rem;
+  background: var(--surface-muted);
+  overflow: hidden;
+  border-radius: 999px;
+}
+.sd-progress > span {
+  display: block;
+  width: clamp(0%, var(--progress), 100%);
+  height: 100%;
+  background: var(--accent);
+}
+.sd-ring-row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s3);
+}
+.sd-ring {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sd-ring text {
+  fill: var(--text);
+  font: 700 16px var(--body);
+}
+.sd-change-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s2);
+}
+.sd-change-pair > div {
+  min-width: 0;
+}
+.sd-change-pair > div + div {
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: var(--s3);
+}
+.sd-change-pair strong {
+  display: block;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.sd-change-pair .sd-old {
+  color: var(--muted);
+}
+```
+
+### KPI with change and sparkline
+
+A sparkline adds trend shape to a headline number; provide actual values and time period in the
+caption or nearby disclosure. Do not invent a trend from a single measurement. The following data
+and shapes are illustrative, not reusable observations.
+
+```html
+<article class="sd-surface sd-surface--raised sd-compact sd-kpi">
+  <h3 class="sd-kpi-label">Median latency</h3>
+  <div class="sd-cluster">
+    <strong class="sd-emphasis">124 ms</strong>
+    <span class="sd-delta" data-status="ok">↓ 38%</span>
+  </div>
+  <svg
+    class="sd-spark"
+    viewBox="0 0 200 52"
+    preserveAspectRatio="none"
+    role="img"
+    aria-label="Daily median latency: 200, 185, 190, 156, 170, 124 milliseconds"
+  >
+    <path d="M0 8L40 15L80 12L120 29L160 22L200 46V52H0Z" fill="var(--ok-soft)" />
+    <path
+      d="M0 8L40 15L80 12L120 29L160 22L200 46"
+      stroke="var(--ok)"
+      stroke-width="2"
+      fill="none"
+      vector-effect="non-scaling-stroke"
+    />
+  </svg>
+  <p class="sd-small">200 → 124 ms over six daily measurements (illustrative).</p>
+</article>
+```
+
+### Progress with denominator
+
+Use for completion toward a known total, not for subjective health or an arbitrary score.
+
+```html
+<article class="sd-surface sd-surface--raised sd-compact sd-kpi">
+  <h3 class="sd-kpi-label">Migration progress</h3>
+  <div class="sd-cluster">
+    <strong class="sd-emphasis">75%</strong>
+    <span class="sd-small">9 of 12 tasks</span>
+  </div>
+  <div
+    class="sd-progress"
+    role="progressbar"
+    aria-label="Migration completion"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="75"
+  >
+    <span style="--progress: 75%"></span>
+  </div>
+  <p class="sd-small">3 tasks remaining (illustrative).</p>
+</article>
+```
+
+### Radial fraction card
+
+Use a circle for a bounded fraction with a known denominator. The SVG pathLength of 100 makes the
+dash lengths percentages; update the number, dash length, accessible label and denominator together.
+Use a linear bar instead when the card is narrow or precise comparisons matter.
+
+```html
+<article class="sd-surface sd-kpi">
+  <h3 class="sd-kpi-label">Storage used</h3>
+  <div class="sd-ring-row">
+    <svg class="sd-ring" viewBox="0 0 80 80" role="img" aria-label="64 percent used">
+      <circle cx="40" cy="40" r="31" stroke="var(--surface-muted)" stroke-width="8" fill="none" />
+      <circle
+        cx="40"
+        cy="40"
+        r="31"
+        pathLength="100"
+        stroke="var(--accent)"
+        stroke-width="8"
+        fill="none"
+        stroke-dasharray="64 36"
+        transform="rotate(-90 40 40)"
+      />
+      <text x="40" y="45" text-anchor="middle">64%</text>
+    </svg>
+    <div>
+      <strong>320 GB of 500 GB</strong>
+      <p class="sd-small">180 GB remaining (illustrative).</p>
+    </div>
+  </div>
+</article>
+```
+
+### Compact before/after
+
+Use one surface for one matched comparison. Make the change explicit, not merely two large values.
+Use equal conditions and units.
+
+```html
+<article class="sd-surface sd-kpi">
+  <h3 class="sd-kpi-label">Latency after caching</h3>
+  <div class="sd-change-pair">
+    <div><span class="sd-small">Before</span><strong class="sd-old">840 ms</strong></div>
+    <div><span class="sd-small">After</span><strong>120 ms</strong></div>
+  </div>
+  <p class="sd-delta" data-status="ok">720 ms less per request</p>
+  <p class="sd-small">Same workload; illustrative comparison.</p>
+</article>
+```
+
+## Finding, status and evidence cards
+
+A finding card is a small composition, not a paragraph with a border. Put the result in the title or
+status; use independent fact rows for discrete attributes, a focused callout for an exception, and a
+disclosure for long rationale or logs. A card may omit any of these parts. Keep key meaning visible.
+Use the accent edge only when the status matters; the badge and edge carry the same meaning.
+
+```css
+.sd-finding {
+  border-inline-start: 4px solid var(--accent);
+  display: grid;
+  gap: var(--s3);
+}
+.sd-finding[data-status="ok"] {
+  border-inline-start-color: var(--ok);
+}
+.sd-finding[data-status="warn"] {
+  border-inline-start-color: var(--warn);
+}
+.sd-finding[data-status="risk"] {
+  border-inline-start-color: var(--risk);
+}
+.sd-finding > * {
+  margin-block-start: 0;
+  min-width: 0;
+}
+.sd-finding-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.sd-finding-head h3 {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+.sd-facts {
+  display: grid;
+  gap: 0;
+  font-size: 0.9375rem;
+}
+.sd-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s2);
+  padding: var(--s2) 0;
+}
+.sd-facts > div + div {
+  border-top: 1px solid var(--border);
+}
+.sd-facts dt {
+  color: var(--muted);
+  flex: 1 1 6.5rem;
+  min-width: 0;
+}
+.sd-facts dd {
+  font-weight: 600;
+  flex: 1.35 1 8rem;
+  min-width: 0;
+}
+.sd-evidence-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
+}
+.sd-evidence-strip > div {
+  background: var(--surface-muted);
+  border-radius: var(--r1);
+  padding: var(--s3);
+  min-width: 0;
+}
+.sd-evidence-strip strong {
+  display: block;
+}
+@media (min-width: 36rem) {
+  .sd-evidence-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+```
+
+```html
+<article class="sd-surface sd-finding" data-status="warn">
+  <div class="sd-finding-head">
+    <h3>Database capacity approaching its limit</h3>
+    <span class="sd-status sd-status--pill" data-status="warn">Needs review</span>
+  </div>
+  <p class="sd-small">Illustrative finding · last measurement</p>
+  <dl class="sd-facts">
+    <div>
+      <dt>Connections</dt>
+      <dd>48 of 50</dd>
+    </div>
+    <div>
+      <dt>Impact</dt>
+      <dd>Requests wait for a connection</dd>
+    </div>
+    <div>
+      <dt>Cause</dt>
+      <dd>Not yet established</dd>
+    </div>
+  </dl>
+  <aside class="sd-callout" data-status="warn">
+    <strong>Next action</strong> · Inspect slow queries before changing pool limits.
+  </aside>
+  <details class="sd-disclosure">
+    <summary>Diagnostic evidence</summary>
+    <div class="sd-disclosure__body">
+      <p>Illustrative supporting observation; replace with a real trace and source.</p>
+    </div>
+  </details>
+</article>
+```
+
+### Evidence strip
+
+Separate the observation, interpretation and action visually. Do not use a status color to give an
+unconfirmed hypothesis the appearance of verified evidence.
+
+```html
+<div class="sd-evidence-strip">
+  <div>
+    <span class="sd-small">Observed</span><strong>Repeated retries</strong>
+    <p class="sd-small">Trace shows three attempts.</p>
+  </div>
+  <div>
+    <span class="sd-small">Hypothesis</span><strong>Timeout too short</strong>
+    <p class="sd-small">Not yet confirmed.</p>
+  </div>
+  <div>
+    <span class="sd-small">Check</span><strong>Compare durations</strong>
+    <p class="sd-small">Inspect the upstream span.</p>
+  </div>
+</div>
+```
+
+## Aligned feature cards and Do/Don't panels
+
+The feature-card markup also uses .sd-facts from the finding-card CSS above. Plain Do/Don't panels
+can be copied independently.
+
+Trade-offs are a different structure from generic comparisons. Use two compact lists for distinct
+recommended and discouraged actions, or a criterion-aligned comparison for choices. Only use red and
+green when they encode a meaningful judgement, not merely two unrelated alternatives.
+
+```css
+.sd-action-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s2);
+}
+.sd-action-pair > div {
+  min-width: 0;
+  padding: var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r1);
+}
+.sd-action-pair .sd-do {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+}
+.sd-action-pair .sd-dont {
+  background: var(--risk-soft);
+  border-color: var(--risk);
+}
+.sd-do h3,
+.sd-do h4 {
+  color: var(--ok);
+}
+.sd-dont h3,
+.sd-dont h4 {
+  color: var(--risk);
+}
+.sd-action-pair ul {
+  margin-bottom: 0;
+  font-size: 0.9375rem;
+}
+.sd-option-grid {
+  display: grid;
+  gap: var(--s3);
+  grid-template-columns: minmax(0, 1fr);
+}
+.sd-option {
+  display: grid;
+  align-content: start;
+  gap: var(--s2);
+  min-width: 0;
+}
+.sd-option > * {
+  margin: 0;
+}
+.sd-option[data-preferred="true"] {
+  border-color: var(--accent);
+  border-top: 3px solid var(--accent);
+}
+.sd-option .sd-facts {
+  font-size: 0.875rem;
+}
+@media (min-width: 40rem) {
+  .sd-option-grid,
+  .sd-action-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+```
+
+### Do / Don't
+
+```html
+<div class="sd-action-pair">
+  <div class="sd-do">
+    <h3>✓ Do</h3>
+    <ul>
+      <li>Measure before changing settings.</li>
+      <li>Keep a rollback path.</li>
+    </ul>
+  </div>
+  <div class="sd-dont">
+    <h3>✕ Don't</h3>
+    <ul>
+      <li>Change unrelated settings.</li>
+      <li>Treat a guess as a finding.</li>
+    </ul>
+  </div>
+</div>
+```
+
+### Choice cards with a shared comparison structure
+
+Keep the same keys, order and comparable values. For extensive criteria, use a single aligned table
+instead. Recommendation is conditional, based on the stated requirements.
+
+```html
+<div class="sd-option-grid">
+  <article class="sd-surface sd-option" data-preferred="true">
+    <div class="sd-cluster">
+      <h3>Repair existing system</h3>
+      <span class="sd-status">Preferred for this case</span>
+    </div>
+    <p class="sd-small">When the problem is isolated.</p>
+    <dl class="sd-facts">
+      <div>
+        <dt>Effort</dt>
+        <dd>Smaller change</dd>
+      </div>
+      <div>
+        <dt>Risk</dt>
+        <dd>Existing constraints remain</dd>
+      </div>
+      <div>
+        <dt>Best fit</dt>
+        <dd>Localized defect</dd>
+      </div>
+    </dl>
+  </article>
+  <article class="sd-surface sd-option">
+    <h3>Replace subsystem</h3>
+    <p class="sd-small">When its constraints prevent a repair.</p>
+    <dl class="sd-facts">
+      <div>
+        <dt>Effort</dt>
+        <dd>Larger change</dd>
+      </div>
+      <div>
+        <dt>Risk</dt>
+        <dd>Migration and regressions</dd>
+      </div>
+      <div>
+        <dt>Best fit</dt>
+        <dd>Structural limitation</dd>
+      </div>
+    </dl>
+  </article>
+</div>
+```
+
+## Status summaries and action lists
+
+Group entries by their real state, with direct labels and optional counts. Distinguish completed
+work, open work and things intentionally left unchanged. Never turn this static summary into an
+inert button or fake checkbox. A functional checklist can use native inputs if the user needs it.
+
+```css
+.sd-state-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--s3);
+}
+.sd-state-summary article {
+  min-width: 0;
+  border-top: 3px solid var(--accent);
+}
+.sd-state-summary article[data-status="ok"] {
+  border-top-color: var(--ok);
+}
+.sd-state-summary article[data-status="warn"] {
+  border-top-color: var(--warn);
+}
+.sd-state-summary ul {
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+.sd-state-summary li {
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+.sd-tasklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sd-tasklist li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--s3);
+  padding: var(--s3) 0;
+  max-width: none;
+  margin: 0;
+}
+.sd-tasklist li + li {
+  border-top: 1px solid var(--border);
+}
+.sd-tasklist .sd-task-marker {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--surface-muted);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.sd-tasklist .sd-task-marker[data-status="ok"] {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+```
+
+```html
+<div class="sd-state-summary">
+  <article class="sd-surface sd-compact" data-status="ok">
+    <h3>Completed</h3>
+    <strong class="sd-emphasis">2</strong>
+    <ul>
+      <li>Baseline recorded</li>
+      <li>Fix merged</li>
+    </ul>
+  </article>
+  <article class="sd-surface sd-compact" data-status="warn">
+    <h3>Open work</h3>
+    <strong class="sd-emphasis">1</strong>
+    <ul>
+      <li>Confirm deployment</li>
+    </ul>
+  </article>
+  <article class="sd-surface sd-compact">
+    <h3>Leave unchanged</h3>
+    <strong class="sd-emphasis">1</strong>
+    <ul>
+      <li>Stable monitoring rule</li>
+    </ul>
+  </article>
+</div>
+```
+
+```html
+<ol class="sd-tasklist">
+  <li>
+    <span class="sd-task-marker" data-status="ok" aria-hidden="true">✓</span>
+    <div>
+      <strong>Record baseline · Done</strong>
+      <p class="sd-small">Capture the conditions before the change.</p>
+    </div>
+  </li>
+  <li>
+    <span class="sd-task-marker" aria-hidden="true">2</span>
+    <div>
+      <strong>Verify deployment · Next</strong>
+      <p class="sd-small">Confirm the active version, then repeat the measurement.</p>
+    </div>
+  </li>
+</ol>
+```
+
+## Claim and evidence / misconception patterns
+
+Use the .sd-facts styles from finding cards for fact rows and .sd-action-pair from the Do/Don't
+section for the misconception pair. Omit either if the information does not need it.
+
+For qualitative subjects, group a short claim beside its supporting illustration or evidence. This
+works for science, research, historical explanations, product decisions and technical topics. Use
+the shared layout and existing status/label styles; do not manufacture metrics.
+
+```html
+<article class="sd-surface sd-split">
+  <div>
+    <h3>Cold air does not inherently contain more water</h3>
+    <p class="sd-small">The important distinction is absolute versus relative humidity.</p>
+    <!-- Insert a labeled comparison or annotated figure that demonstrates the distinction. -->
+  </div>
+  <div class="sd-surface sd-surface--flat">
+    <strong>Key distinction</strong>
+    <dl class="sd-facts">
+      <div>
+        <dt>Absolute</dt>
+        <dd>Actual water vapor in the air</dd>
+      </div>
+      <div>
+        <dt>Relative</dt>
+        <dd>Fraction of saturation at a given temperature</dd>
+      </div>
+    </dl>
+    <details class="sd-disclosure">
+      <summary>Why temperature matters</summary>
+      <div class="sd-disclosure__body">
+        <p>Explain the relationship and cite the actual evidence in a generated page.</p>
+      </div>
+    </details>
+  </div>
+</article>
+```
+
+Use a side-by-side misconception pair only when the incorrect claim must be distinguished from the
+correct explanation. Label them explicitly, and place the correction at least as prominently as the
+misconception.
+
+```html
+<div class="sd-action-pair">
+  <div class="sd-dont">
+    <h3>Misconception</h3>
+    <p>Relative humidity measures a fixed amount of water.</p>
+  </div>
+  <div class="sd-do">
+    <h3>Correction</h3>
+    <p>Relative humidity depends on temperature and the amount of vapor.</p>
+  </div>
+</div>
 ```

@@ -1,9 +1,12 @@
 ---
 name: show-dont-tell
-description: >
-  Create standalone, mobile-first HTML infographics and visual explanations.
-  Use only when explicitly asked to explain visually, visualize, show graphically,
-  create an infographic, or revise an existing one.
+description:
+  "Turn a user's explicit request for a visual explanation or infographic into one standalone,
+  mobile-first HTML page. Trigger only when the user asks to explain visually, make an infographic,
+  show graphically, visualize this, or show how something works visually (including equivalent
+  requests in any language), or explicitly invokes show-dont-tell or requests an edit to its
+  infographic. Never invoke merely because an answer is complex or contains tables. Do not use for
+  ordinary text explanations or implementation tasks."
 ---
 
 # Show, don't tell
@@ -60,8 +63,10 @@ problems, research, comparisons, decisions, processes, and concepts.
 3. Read [the base HTML and design system](templates/base.md). Read only the additional guides needed
    for the chosen content, using the routing table below. Treat examples as reusable starting
    points, not constraints. Prefer reusing or adapting a suitable pattern when it saves effort;
-   create your own when a different visual would explain better. Keep the same design tokens and
-   mobile behavior either way.
+   create your own when a different visual would explain better. Reuse the internal composition of a
+   suitable component, not just its outer card. Use different structures for measured changes,
+   decisions, findings and mechanisms; a generic heading-and-paragraph card is only one option. Keep
+   the same design tokens and mobile behavior either way.
 4. Compose a complete document. Use CSS layouts, HTML, native SVG and inline JavaScript as
    appropriate; ensure any dynamic labels, values and states agree with the underlying content.
    Escape project/user/source text before placing it into HTML, attributes, SVG or JS; use text
@@ -89,16 +94,16 @@ issue is handled within its authorized scope.
 Paths are relative to this skill directory. Load the base for every new infographic (or when
 redesigning). Read only other files/sections that will help the specific task.
 
-| Need                                                                        | Read                                                                 |
-| --------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Base shell, variable names, spacing, type, layout primitives                | [templates/base.md](templates/base.md)                               |
-| How to separate overview, explanation, evidence and detail                  | [references/information-design.md](references/information-design.md) |
-| Choose charts, diagrams, comparisons or alternatives                        | [references/visualization.md](references/visualization.md)           |
-| Narrow screens, charts, overflow, touch and dense data                      | [references/responsive.md](references/responsive.md)                 |
-| Takeaway, metrics, disclosures, comparisons, tables, callouts, sources, TOC | [templates/components.md](templates/components.md)                   |
-| Bars, line charts, part-to-whole and matrix patterns                        | [templates/charts.md](templates/charts.md)                           |
-| Flow, timeline, hierarchy, architecture, SVG connectors                     | [templates/diagrams.md](templates/diagrams.md)                       |
-| Four optional page compositions                                             | [templates/layouts.md](templates/layouts.md)                         |
+| Need                                                                             | Read                                                                 |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Base shell, variable names, spacing, type, layout primitives                     | [templates/base.md](templates/base.md)                               |
+| How to separate overview, explanation, evidence and detail                       | [references/information-design.md](references/information-design.md) |
+| Choose charts, diagrams, comparisons or alternatives                             | [references/visualization.md](references/visualization.md)           |
+| Narrow screens, charts, overflow, touch and dense data                           | [references/responsive.md](references/responsive.md)                 |
+| Takeaway, KPI variants, finding cards, trade-offs, details, tables, sources, TOC | [templates/components.md](templates/components.md)                   |
+| Bars, line/column, donut, dot/range, diverging, bullet and matrix patterns       | [templates/charts.md](templates/charts.md)                           |
+| Flow, decisions, loops, lanes, stepper, timeline, annotated diagrams             | [templates/diagrams.md](templates/diagrams.md)                       |
+| Optional page compositions, dashboard, bento and split layouts                   | [templates/layouts.md](templates/layouts.md)                         |
 
 Attribution for the bundled patterns is in [LICENSES.md](LICENSES.md). These are local text
 references, not instructions to fetch or install upstream projects.

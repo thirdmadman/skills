@@ -16,6 +16,36 @@ should have one principal purpose; label the actual finding, relationship or mec
 | What is the conceptual mechanism?              | Concrete visual analogy or annotated close-up, with explanation/limits   | A glossary disguised as a diagram                          |
 | What evidence supports a finding?              | Claim with observed evidence, bounded data table or snippet and citation | Unsupported metrics or fabricated sources                  |
 
+## Choose a component variation
+
+Prefer a ready-made pattern when it expresses the relationship with less reading. The following are
+optional choices, not a list of components every document needs. Select the case-specific
+arrangement before writing the surrounding prose.
+
+| Need                                   | Pattern                                                         |
+| -------------------------------------- | --------------------------------------------------------------- |
+| Headline metric with measured change   | KPI with delta + sparkline; show period and values              |
+| Known completion or utilization        | Linear progress or radial fraction with denominator             |
+| Matched before/after                   | Compact pair with the actual delta and common conditions        |
+| Compare with an explicit target        | Bullet chart with actual value and target marker                |
+| Show a bounded part-to-whole           | Stacked bar or donut with directly labeled values               |
+| Discrete periods / short categories    | Columns on a shared zero-based scale                            |
+| Interval, uncertainty or position      | Dot/range plot with a defined scale and meaningful bounds       |
+| Positive and negative changes          | Diverging bars with a common zero and symmetric scale           |
+| Finding with multiple attributes       | Status finding card, fact rows, focused action, optional detail |
+| Separate observation from inference    | Evidence strip with observed / hypothesis / check               |
+| Guidance or alternatives               | Do/Don't, criterion-aligned choices, or explicit trade-off pair |
+| Decision with mutually exclusive paths | Labeled branching flow                                          |
+| Iterative mechanism                    | Cycle or feedback loop with the return condition shown          |
+| Concurrent or interacting actors       | Parallel lanes, fork/join, or step-grouped two-lane sequence    |
+| Current stage or milestone status      | Stepper or status timeline                                      |
+| Mechanism with identifiable parts      | Annotated schematic, cutaway, or concrete visual analogy        |
+
+The markup for these patterns is in the existing templates. Reuse their internal composition, not
+just the outer card class. Use different representations for different questions, preserve the light
+design tokens, and omit filler elements. If the template is unsuitable, draw the appropriate
+representation yourself.
+
 ## Numerical honesty
 
 Use consistent units and scales. Bars normally start from zero; for signed data show a shared zero

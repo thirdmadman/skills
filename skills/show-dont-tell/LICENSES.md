@@ -54,3 +54,31 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
   https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details and
   https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/viewBox
 - OpenCode V2 skill format: https://opencode.ai/docs/skills/
+
+## Additional component-design references
+
+The expanded component variants are independently written HTML/CSS/SVG, inspired by the public
+examples below. No upstream framework, package, premium template, brand assets, JavaScript bundle,
+remote resources or agent instructions are included. These are provenance links for maintainers, not
+runtime instructions.
+
+- **Tabler**, The Tabler Authors, MIT: https://github.com/tabler/tabler/blob/dev/LICENSE — card
+  status edges, grouped metrics, compact dashboard hierarchy, sparkline placement, progress, and
+  uneven grid composition. https://docs.tabler.io/ui/components/card and
+  https://preview.tabler.io/cards.html
+- **PatternFly**, Red Hat, Inc., MIT: https://github.com/patternfly/patternfly/blob/main/LICENSE.txt
+  — structured description lists and finding-card composition.
+  https://www.patternfly.org/components/description-list/html/
+- **daisyUI**, Pouya Saadeghi, MIT: https://github.com/saadeghi/daisyui/blob/master/LICENSE — metric
+  variations, radial progress and timeline arrangement. https://daisyui.com/components/stat/ and
+  https://daisyui.com/components/timeline/
+- **U.S. Web Design System**, U.S. General Services Administration, predominantly CC0-1.0 with
+  individually licensed exceptions: https://github.com/uswds/uswds/blob/develop/LICENSE.md — ordered
+  process lists, status steps and compact summaries.
+  https://designsystem.digital.gov/components/process-list/ and
+  https://designsystem.digital.gov/components/summary-box/
+- **Datawrapper**, visual reference only: https://www.datawrapper.de/charts — chart selection and
+  direct labeling. No Datawrapper code, chart assets or service integration is bundled.
+
+The additional examples do not require installing or importing any of these projects. Their licenses
+apply to their own upstream materials; the references do not imply endorsement.

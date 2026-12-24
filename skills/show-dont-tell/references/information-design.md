@@ -50,3 +50,13 @@ Use the reader's vocabulary. A disclosure label should predict what opens. Contr
 they change. Keep interaction optional for understanding unless the user explicitly requests an
 interactive model. A long page benefits from a short anchor TOC, not a permanently large mobile
 header.
+
+## Component-level reading order
+
+Inside an information card, lead with its actual finding or result. Show relevant value, short
+status, key attributes, visual comparison or next action as distinct elements rather than embedding
+them in a long paragraph. A fact row, indicator, diagram, or status label should communicate
+something the reader needs; it is not a styling requirement. Long supporting text can stay in a
+nearby disclosure. Do not repeat the same conclusion word-for-word across a headline, card, chart
+caption and summary. Use a short paragraph when the subject genuinely needs nuance rather than
+turning prose into decorative fragments.

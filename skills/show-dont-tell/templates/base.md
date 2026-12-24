@@ -37,6 +37,8 @@ content needs it. Default to light only.
         --warn-soft: #fff2d8;
         --risk: #b83c42;
         --risk-soft: #fcebec;
+        --surface-muted: #edf1f5;
+        --shadow-card: 0 1px 2px rgb(24 34 48 / 5%);
         --series-2: #247648;
         --series-3: #9a650f;
         --series-4: #795a97;
@@ -75,7 +77,18 @@ content needs it. Default to light only.
       .sd-page > * + * {
         margin-block-start: var(--s6);
       }
-      .sd-page section > * + *,
+      .sd-page
+        section:not(
+          .sd-grid,
+          .sd-compare,
+          .sd-metrics,
+          .sd-stack,
+          .sd-auto-grid,
+          .sd-bento,
+          .sd-split
+        )
+        > *
+        + *,
       .sd-page header > * + * {
         margin-block-start: var(--s3);
       }
@@ -231,8 +244,57 @@ content needs it. Default to light only.
         border-radius: var(--r2);
         min-width: 0;
       }
-      .sd-surface > * + * {
+      .sd-surface:not(.sd-split, .sd-stack, .sd-kpi, .sd-finding, .sd-option) > * + * {
         margin-block-start: var(--s2);
+      }
+      .sd-surface--raised {
+        box-shadow: var(--shadow-card);
+      }
+      .sd-surface--flat {
+        background: var(--surface-muted);
+        border-color: transparent;
+      }
+      .sd-surface--accent {
+        border-inline-start: 4px solid var(--accent);
+      }
+      .sd-compact {
+        padding: var(--s3);
+      }
+      .sd-auto-grid,
+      .sd-bento,
+      .sd-split {
+        display: grid;
+        gap: var(--s3);
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sd-auto-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      }
+      .sd-auto-grid > *,
+      .sd-bento > *,
+      .sd-split > * {
+        min-width: 0;
+      }
+      .sd-cluster {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s2);
+        align-items: center;
+        justify-content: space-between;
+      }
+      .sd-cluster > * {
+        min-width: 0;
+      }
+      .sd-rule {
+        border: 0;
+        border-top: 1px solid var(--border);
+        margin-block: var(--s3);
+      }
+      .sd-emphasis {
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
       }
       .sd-scroll {
         max-width: 100%;
@@ -268,6 +330,19 @@ content needs it. Default to light only.
         .sd-grid,
         .sd-compare {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .sd-bento {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .sd-bento > .sd-span-2 {
+          grid-column: span 2;
+        }
+        .sd-bento > .sd-span-all {
+          grid-column: 1 / -1;
+        }
+        .sd-split {
+          grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+          align-items: start;
         }
         .sd-wide {
           display: block;
@@ -312,3 +387,10 @@ should present the main answer and its principal evidence as space permits, not 
 Standalone SVGs use unique marker IDs and viewBox, with flexible sizing. If separate narrow/wide
 figures are required, preserve equivalent facts in both. Native controls and JavaScript can extend
 the base; keep all state in memory.
+
+Use a shared light palette while varying the internal structure and weight of components. Flat
+groups suit dense data; a thin semantic edge can distinguish a finding; a shallow shadow can lift a
+self-contained card. A large value or figure may occupy a wide cell, while related supporting facts
+occupy smaller cells. Do not apply every treatment at once or use accents with no meaning. Use
+.sd-compact for denser groups rather than reducing meaningful text to tiny sizes. Keep normal body
+text comfortable; shorter labels and better organization are more effective than tiny print.

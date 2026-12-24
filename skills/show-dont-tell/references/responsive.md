@@ -40,3 +40,25 @@ bar. If using a sticky header, account for its height with scroll margins. Prefe
 links; if JS uses history changes, handle unsupported file-origin history safely. Avoid intercepting
 normal scroll and gestures for decorative behavior. Use motion only for an explained change, and
 make final states visible under reduced motion.
+
+## Compound cards and mixed-size grids
+
+- Use the smallest readable arrangement for the content. A compact KPI can share a row with another
+  short KPI if both fit, but a finding with facts and actions usually needs a full phone-width card.
+  Do not force two narrow columns just because the desktop example uses two.
+- Let status labels wrap; never use a fixed height or unbreakable status pill in a narrow card. A
+  title and its status may move onto separate lines. Keep evidence labels and values visible; a
+  definition list can stack when its terms or values become long.
+- Use one column for bento and split layouts by default. Span cells only at a wide breakpoint. Do
+  not set fixed heights, dense grid auto-placement, visual reordering or forced empty cells.
+- Stack Do/Don't panels, choice cards and parallel lanes on narrow widths. Keep their labels so
+  their distinction remains apparent. Pairings and sequence steps retain the same logical order.
+- For mini-plots, exact values and meaningful units remain readable in HTML. A sparkline may
+  compress because it encodes trend shape, but numeric labels must not shrink with it. Column charts
+  with long labels should become horizontal bars or a bounded chart; do not wrap them into
+  misleading rows.
+- For donut/radial charts, use a small number of segments and wrap legends; show exact totals and
+  values in normal text. Range, signed and benchmark plots retain both axis ends and their zero or
+  target markers on mobile. Keep supporting labels outside the bars when space is limited.
+- For branches, loops and swimlanes, confirm that labels still make direction or concurrency clear
+  after stacking; replace desktop-only connector geometry with readable inline labels when needed.
