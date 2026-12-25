@@ -20,17 +20,24 @@ choosing a form.
 ```css
 .sd-chart {
   min-width: 0;
-  padding: var(--s4);
+  padding: 0.85rem;
   border: 1px solid var(--border);
   border-radius: var(--r2);
   background: var(--surface);
 }
+.sd-chart--plain {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
 .sd-chart > * + * {
-  margin-block-start: var(--s3);
+  margin-block-start: 0.65rem;
 }
 .sd-bars {
+  --bar-value-width: 3rem;
   display: grid;
-  gap: var(--s3);
+  gap: 0.65rem;
+  container-type: inline-size;
 }
 .sd-bar-row {
   display: grid;
@@ -38,26 +45,38 @@ choosing a form.
   gap: 0.25rem 0.5rem;
   align-items: center;
   min-width: 0;
+  font-size: 0.875rem;
+}
+.sd-bar-row > * {
+  min-width: 0;
 }
 .sd-bar-row .sd-bar-track {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
 }
 .sd-bar-value {
-  font-weight: 650;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: right;
+  white-space: nowrap;
 }
 .sd-bar-track {
-  height: 1rem;
-  background: var(--accent-soft);
-  border-radius: 3px;
+  height: 1.375rem;
+  background: var(--surface-muted);
+  border-radius: 5px;
   overflow: hidden;
 }
 .sd-bar-fill {
   height: 100%;
   width: calc(var(--v) * 1%);
-  background: var(--series, var(--accent));
-  border-radius: 3px;
+  background: var(--series, var(--tone-mark, var(--accent-mark)));
+  border-radius: 5px;
+}
+.sd-bar-label {
+  font-weight: 600;
+}
+.sd-bar-label .sd-meta {
+  display: block;
+  font-weight: 400;
 }
 .sd-lineplot {
   display: block;
@@ -75,7 +94,7 @@ choosing a form.
 }
 .sd-line {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--accent-mark);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -96,7 +115,7 @@ choosing a form.
 }
 .sd-stackbar > span {
   flex: 0 0 calc(var(--v) * 1%);
-  background: var(--series, var(--accent));
+  background: var(--series, var(--tone-mark, var(--accent-mark)));
 }
 .sd-legend {
   display: flex;
@@ -116,7 +135,7 @@ choosing a form.
 .sd-swatch {
   width: 0.8rem;
   height: 0.8rem;
-  background: var(--series, var(--accent));
+  background: var(--series, var(--tone-mark, var(--accent-mark)));
   border-radius: 2px;
   flex-shrink: 0;
 }
@@ -148,9 +167,9 @@ choosing a form.
   background: var(--risk-soft);
   color: var(--risk);
 }
-@media (min-width: 48rem) {
+@container (min-width: 30rem) {
   .sd-bar-row {
-    grid-template-columns: minmax(6rem, 1fr) minmax(0, 2fr) auto;
+    grid-template-columns: minmax(8rem, 1fr) minmax(0, 2.5fr) var(--bar-value-width);
   }
   .sd-bar-row .sd-bar-track {
     grid-column: 2;
@@ -168,8 +187,13 @@ choosing a form.
 Each --v is a number from 0 to 100 equal to value/maxAxis * 100. Use one common, meaningful scale
 starting at zero. Percentages use 100 as maxAxis; counts may use a round upper bound. For signed
 quantities, use a diverging plot with a shared zero line instead of clamping negative values to
-zero. Use direct labels and exact values. The CSS-only normalized-size technique is inspired by
-Charts.css.
+zero. Use direct labels and exact values. All rows share the same track start and length; if value
+labels need more room, set --bar-value-width once on their shared .sd-bars container. For a single
+measured series use one consistent color. When the bars also represent a documented independent
+category or state (such as original severity or disposition), use data-status on each fill to encode
+that secondary dimension. Label the meaning alongside the marks; color is not a substitute for the
+labels. Never color a bar red only because its value is larger. The CSS-only normalized-size
+technique is inspired by Charts.css.
 
 ```html
 <figure class="sd-chart">
@@ -347,7 +371,7 @@ as a percentage of the common maximum; all values are illustrative.
   margin-inline: auto;
   height: calc(var(--v) * 1%);
   border-radius: 4px 4px 0 0;
-  background: var(--series, var(--accent));
+  background: var(--series, var(--tone-mark, var(--accent-mark)));
 }
 ```
 
@@ -585,7 +609,7 @@ positive bar alone. Use semantic colors only when a sign really represents an ou
   height: 70%;
   top: 15%;
   width: calc(var(--magnitude) * 0.5%);
-  background: var(--series, var(--accent));
+  background: var(--series, var(--tone-mark, var(--accent-mark)));
   border-radius: 2px;
 }
 .sd-div-fill[data-direction="negative"] {
@@ -699,30 +723,54 @@ boundaries are explicitly defined. Do not confuse completion percentage with a t
 
 For an audit or short ranking, a single row can carry a name, bar and precise value. Use the
 horizontal bar classes from the first section; a card wrapper is optional. Add a brief contextual
-label under the category, instead of hiding it at smaller widths.
+label under the category, instead of hiding it at smaller widths. Use the container-sensitive
+layout: a bar in a narrow card remains stacked even on a desktop screen.
+
+In this illustrated comparison, the length represents the count; color represents the distinct
+current disposition, not the size of the count. Each disposition is labeled in text.
 
 ```html
-<div class="sd-bars">
-  <div class="sd-bar-row">
-    <span
-      ><strong>Search</strong
-      ><span class="sd-small" style="display:block">Primary route</span></span
-    >
-    <span class="sd-bar-value">80 ms</span>
-    <div class="sd-bar-track"><div class="sd-bar-fill" style="--v:80"></div></div>
+<figure class="sd-chart sd-chart--plain">
+  <div class="sd-bars">
+    <div class="sd-bar-row">
+      <span class="sd-bar-label"
+        >Resolved finding<span class="sd-meta">Verified resolution</span></span
+      >
+      <span class="sd-bar-value">17</span>
+      <div class="sd-bar-track">
+        <div class="sd-bar-fill" data-status="ok" style="--v:100"></div>
+      </div>
+    </div>
+    <div class="sd-bar-row">
+      <span class="sd-bar-label">Failed check<span class="sd-meta">Actual failure</span></span>
+      <span class="sd-bar-value">12</span>
+      <div class="sd-bar-track">
+        <div class="sd-bar-fill" data-status="risk" style="--v:70.588"></div>
+      </div>
+    </div>
+    <div class="sd-bar-row">
+      <span class="sd-bar-label">Cleanup<span class="sd-meta">Action required</span></span>
+      <span class="sd-bar-value">3</span>
+      <div class="sd-bar-track">
+        <div class="sd-bar-fill" data-status="action" style="--v:17.647"></div>
+      </div>
+    </div>
+    <div class="sd-bar-row">
+      <span class="sd-bar-label"
+        >Transient observation<span class="sd-meta">Monitoring only</span></span
+      >
+      <span class="sd-bar-value">1</span>
+      <div class="sd-bar-track">
+        <div class="sd-bar-fill" data-status="info" style="--v:5.882"></div>
+      </div>
+    </div>
   </div>
-  <div class="sd-bar-row">
-    <span
-      ><strong>Cache</strong
-      ><span class="sd-small" style="display:block">Fallback route</span></span
-    >
-    <span class="sd-bar-value">20 ms</span>
-    <div class="sd-bar-track"><div class="sd-bar-fill" style="--v:20"></div></div>
-  </div>
-</div>
-<p class="sd-small">Illustrative durations on a common 0–100 ms scale.</p>
+  <figcaption>Illustrative counts on a common 0–17 scale; colors show disposition.</figcaption>
+</figure>
 ```
 
-If a chart is the primary explanation, let it occupy the broad region of a split layout; place a
-small evidence block with one or two key labels alongside it. On mobile, the labels and exact values
-remain visible in normal reading order. Avoid a redundant paragraph restating every mark.
+Do not impose a minimum width on a quantitative bar to fit an inside label; this distorts small
+values. Keep values outside the fill or place them inside only when the full label fits without
+altering the true width. If a chart is the primary explanation, let it occupy the broad region of
+the page, with small evidence labels or a compact supporting block alongside it. Avoid a redundant
+paragraph restating every mark.

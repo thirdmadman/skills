@@ -29,7 +29,7 @@ the same facts and links in either variant.
 
 ## Touch, typography and motion
 
-Use the base text sizes (1rem ≈ 16px body; 0.875rem secondary; no meaningful labels below 13px),
+Use the base text sizes (15px body, 13px secondary, 12px compact short status badges only),
 reasonable line heights, and wrapping for translated headings. Touch controls should be roughly 44
 CSS px tall when practical, with spacing and descriptive labels. Never rely on hover for meaning or
 actions. Use contrast and explicit status text rather than color alone. No separate WCAG
@@ -46,9 +46,12 @@ make final states visible under reduced motion.
 - Use the smallest readable arrangement for the content. A compact KPI can share a row with another
   short KPI if both fit, but a finding with facts and actions usually needs a full phone-width card.
   Do not force two narrow columns just because the desktop example uses two.
-- Let status labels wrap; never use a fixed height or unbreakable status pill in a narrow card. A
-  title and its status may move onto separate lines. Keep evidence labels and values visible; a
-  definition list can stack when its terms or values become long.
+- Use compact status words (Verify, Cleanup, Closed, Monitor). Let them wrap at word boundaries when
+  needed; never split an ordinary word merely to fit a pill. Reserve sufficient width for the status
+  column, or use the responsive board pattern instead of a dense table. A title and its status may
+  move onto separate lines. Keep evidence labels and values visible; a definition list can stack
+  when its terms or values become long. Long explanations belong in labeled normal-weight
+  paragraphs, not fact rows.
 - Use one column for bento and split layouts by default. Span cells only at a wide breakpoint. Do
   not set fixed heights, dense grid auto-placement, visual reordering or forced empty cells.
 - Stack Do/Don't panels, choice cards and parallel lanes on narrow widths. Keep their labels so
@@ -62,3 +65,12 @@ make final states visible under reduced motion.
   target markers on mobile. Keep supporting labels outside the bars when space is limited.
 - For branches, loops and swimlanes, confirm that labels still make direction or concurrency clear
   after stacking; replace desktop-only connector geometry with readable inline labels when needed.
+
+- Reflow based on available component width, not just viewport width. Two finding cards can fit the
+  desktop page while the Do/Don't panels inside each still need to stack. Use auto-fit with bounded
+  minimum sizes, or container queries for charts. Align unequal guidance panels to the start; do not
+  stretch the shorter panel to fill the taller one. Reset headings and list margins locally so
+  browser defaults never add unexplained top or bottom space.
+- Keep the first viewport useful at 320–600px. Do not place lengthy preambles, full status tables,
+  secondary caveats or a navigation menu before the primary figure by default. Move detailed context
+  down or behind disclosure, without losing any material fact.

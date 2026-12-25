@@ -25,82 +25,100 @@ and explanations are not placeholders to display.
 
 ```css
 .sd-takeaway {
-  background: var(--accent-soft);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--r2);
-  padding: var(--s4);
+  border-inline-start: 3px solid var(--accent-line);
+  border-radius: var(--r1);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.9375rem;
+}
+.sd-takeaway[data-status] {
+  background: var(--tone-soft, var(--surface));
+  border-color: var(--tone-line, var(--border));
+  color: var(--tone, var(--text));
 }
 .sd-takeaway > * + * {
-  margin-top: var(--s2);
+  margin-top: 0.25rem;
 }
 .sd-callout {
-  padding: var(--s3) var(--s4);
+  padding: 0.6rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--r1);
   background: var(--surface);
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
-.sd-callout[data-status="ok"] {
-  background: var(--ok-soft);
-  border-color: var(--ok);
+.sd-callout[data-status] {
+  background: var(--tone-soft, var(--surface));
+  border-color: var(--tone-line, var(--border));
+  color: var(--tone, var(--text));
 }
-.sd-callout[data-status="warn"] {
-  background: var(--warn-soft);
-  border-color: var(--warn);
+.sd-callout--quiet {
+  background: transparent;
+  border: 0;
+  border-inline-start: 3px solid var(--tone-line, var(--border));
+  color: var(--text);
 }
-.sd-callout[data-status="risk"] {
-  background: var(--risk-soft);
-  border-color: var(--risk);
+.sd-callout.sd-callout--quiet[data-status] {
+  background: transparent;
+  border-color: var(--tone-line, var(--border));
+  color: var(--text);
+}
+.sd-callout > * + * {
+  margin-top: 0.25rem;
 }
 .sd-status {
   display: inline-block;
   max-width: 100%;
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--r1);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 0.875rem;
-  font-weight: 650;
+  min-width: 0;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--tone-line, var(--neutral-line));
+  border-radius: 6px;
+  background: var(--tone-soft, var(--neutral-soft));
+  color: var(--tone, var(--neutral));
+  font-size: 0.75rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+  word-break: normal;
+  white-space: normal;
 }
 .sd-status--pill {
-  border-radius: 999px;
-  border: 1px solid currentColor;
-  overflow-wrap: anywhere;
-}
-.sd-status[data-status="ok"] {
-  background: var(--ok-soft);
-  color: var(--ok);
-}
-.sd-status[data-status="warn"] {
-  background: var(--warn-soft);
-  color: var(--warn);
-}
-.sd-status[data-status="risk"] {
-  background: var(--risk-soft);
-  color: var(--risk);
+  border-radius: 0.8rem;
 }
 .sd-metric {
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
-  padding: var(--s3);
+  padding: 0.8rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--r2);
+  box-shadow: var(--shadow-card);
   min-width: 0;
+  text-align: center;
 }
 .sd-metric dt {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 .sd-metric dd {
-  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
   font-variant-numeric: tabular-nums;
   font-weight: 720;
-  line-height: 1.2;
+  line-height: 1.15;
   margin-block: 0.25rem;
 }
+.sd-metric dd:not(.sd-metric-context) {
+  order: -1;
+}
 .sd-metric dd.sd-metric-context {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: var(--muted);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.4;
+  margin-bottom: 0;
 }
 .sd-disclosure {
   background: var(--surface);
@@ -111,7 +129,8 @@ and explanations are not placeholders to display.
 .sd-disclosure > summary {
   cursor: pointer;
   min-height: 44px;
-  padding: var(--s3) var(--s4);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.875rem;
   font-weight: 650;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -136,37 +155,90 @@ and explanations are not placeholders to display.
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+.sd-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  background: var(--surface);
+}
 .sd-table {
   border-collapse: collapse;
   width: 100%;
   background: var(--surface);
   text-align: left;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 .sd-table caption {
   text-align: left;
-  padding: 0.5rem 0;
+  padding: 0.6rem 0.75rem;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 .sd-table th,
 .sd-table td {
   vertical-align: top;
   padding: 0.65rem 0.75rem;
   border-bottom: 1px solid var(--border);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
-.sd-table th {
-  background: var(--accent-soft);
+.sd-table thead th {
+  background: var(--surface-muted);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.sd-table tbody th {
+  background: var(--surface);
+  color: var(--text);
   font-weight: 650;
+}
+.sd-table tbody tr:last-child > * {
+  border-bottom: 0;
 }
 .sd-table .sd-cell-num {
   text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.sd-table .sd-cell-status {
+  min-width: 9rem;
+}
+.sd-table .sd-cell-id {
+  white-space: nowrap;
+}
 .sd-table--wide {
-  min-width: 34rem;
+  min-width: 44rem;
+}
+.sd-board {
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  background: var(--surface);
+  container-type: inline-size;
+}
+.sd-board-row {
+  display: grid;
+  gap: 0.3rem 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.875rem;
+}
+.sd-board-row > * {
+  min-width: 0;
+}
+.sd-board-row + .sd-board-row {
+  border-top: 1px solid var(--border);
+}
+.sd-board-row .sd-board-name {
+  font-weight: 650;
+}
+.sd-board-row .sd-board-action {
+  font-weight: 400;
+}
+@container (min-width: 42rem) {
+  .sd-board-row {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1.5fr);
+    align-items: center;
+  }
 }
 .sd-toc ul {
   display: flex;
@@ -196,14 +268,16 @@ and explanations are not placeholders to display.
 ## Takeaway and callouts
 
 Use the takeaway for a substantive conclusion, not a second title or a permanent decorative banner.
-Use visible callouts for material caveats; never fold them away.
+Use visible callouts for material caveats; never fold them away. Keep background-tinted callouts for
+a truly salient result or critical warning. For an ordinary limitation use the quiet callout, inline
+note or adjacent caption. Do not let routine caveats compete with the primary chart.
 
 ```html
 <div class="sd-takeaway">
   <h2>The central conclusion</h2>
   <p>Explain the result and the most important condition in one or two sentences.</p>
 </div>
-<aside class="sd-callout" data-status="warn">
+<aside class="sd-callout sd-callout--quiet" data-status="warn">
   <strong>Important limitation</strong>
   <p>State what the evidence cannot establish.</p>
 </aside>
@@ -211,9 +285,10 @@ Use visible callouts for material caveats; never fold them away.
 
 ## Key metrics
 
-Use measured values only, with units, period, denominator or benchmark as appropriate. Only use
-status color for known semantic significance. This example is invented to illustrate structure, not
-data to reuse.
+Use measured values only, with units, period, denominator or benchmark as appropriate. Keep the
+value visually dominant and its short label legible. Do not insert a mini paragraph inside a KPI;
+link or disclose the detailed explanation separately. Only use status color for known semantic
+significance. This example is invented to illustrate structure, not data to reuse.
 
 ```html
 <dl class="sd-metrics">
@@ -281,13 +356,17 @@ before/after, or trade-off patterns further down, instead of two prose-heavy car
 
 ## Information table and status labels
 
-For genuine multi-column data, keep a table, not one long card per row. Use a bounded scroller when
-wide, and provide important comparisons above it. The wide modifier is optional and should be used
-only when the data needs it.
+For genuine multi-column data, keep a table, not one long card per row. For status/action summaries
+with just a few fields, prefer the responsive board pattern below, which stacks on phones without a
+horizontal scroll. Use compact status labels such as Verify, Cleanup or Closed; put nuance in the
+action field. Never put a sentence in a pill. Use .sd-cell-status for the status column and
+.sd-cell-id for short identifiers. Use bounded scrolling for wide tables. Use a bounded scroller
+when wide, and provide important comparisons above it. The wide modifier is optional and should be
+used only when the data needs it.
 
 ```html
 <p class="sd-small">Scroll horizontally if the full table is wider than the screen.</p>
-<div class="sd-scroll" tabindex="0">
+<div class="sd-scroll sd-table-wrap" tabindex="0">
   <table class="sd-table sd-table--wide">
     <caption>
       Example audit summary
@@ -303,15 +382,48 @@ only when the data needs it.
       <tr>
         <th scope="row">Logging</th>
         <td>Errors recorded</td>
-        <td><span class="sd-status" data-status="ok">Confirmed</span></td>
+        <td class="sd-cell-status">
+          <span class="sd-status sd-status--pill" data-status="ok">Confirmed</span>
+        </td>
       </tr>
       <tr>
         <th scope="row">Monitoring</th>
         <td>Coverage incomplete</td>
-        <td><span class="sd-status" data-status="warn">Partial</span></td>
+        <td class="sd-cell-status">
+          <span class="sd-status sd-status--pill" data-status="warn">Partial</span>
+        </td>
       </tr>
     </tbody>
   </table>
+</div>
+```
+
+For a small status board, this alternative uses the same component family and status labels, with
+each row readable as a unit on any screen. Keep headings and labels descriptive.
+
+```html
+<div class="sd-board" aria-label="Illustrative findings">
+  <div class="sd-board-row">
+    <div>
+      <div class="sd-board-name">Deployment check</div>
+      <p class="sd-meta">Service A · latest build</p>
+    </div>
+    <div><span class="sd-status sd-status--pill" data-status="warn">Verify</span></div>
+    <p class="sd-board-action">Confirm the running version.</p>
+  </div>
+  <div class="sd-board-row">
+    <div>
+      <div class="sd-board-name">Data cleanup</div>
+      <p class="sd-meta">Old records only</p>
+    </div>
+    <div><span class="sd-status sd-status--pill" data-status="action">Open work</span></div>
+    <p class="sd-board-action">Review the affected records.</p>
+  </div>
+  <div class="sd-board-row">
+    <div><div class="sd-board-name">Transient observation</div></div>
+    <div><span class="sd-status sd-status--pill" data-status="info">Monitor</span></div>
+    <p class="sd-board-action">No change required unless it repeats.</p>
+  </div>
 </div>
 ```
 
@@ -584,25 +696,34 @@ Use equal conditions and units.
 
 ## Finding, status and evidence cards
 
-A finding card is a small composition, not a paragraph with a border. Put the result in the title or
-status; use independent fact rows for discrete attributes, a focused callout for an exception, and a
-disclosure for long rationale or logs. A card may omit any of these parts. Keep key meaning visible.
-Use the accent edge only when the status matters; the badge and edge carry the same meaning.
+A finding card is a small composition, not a paragraph with a border. Use .sd-findings as the parent
+for comparable cards so they sit side by side only when their actual width allows it. Use .sd-facts
+for short atomic values; never place prose, explanations or multi-sentence paragraphs in a
+definition-list value. Use .sd-explain with inline semantic labels for such material. Default to
+normal font weight and highlight only specific facts. Put the result in the title or status; use
+independent fact rows for discrete attributes, a focused callout for an exception, and a disclosure
+for long rationale or logs. A card may omit any of these parts. Keep key meaning visible. Prefer a
+neutral card edge; use the status badge or a focused callout to carry semantic color.
 
 ```css
-.sd-finding {
-  border-inline-start: 4px solid var(--accent);
+.sd-findings {
   display: grid;
-  gap: var(--s3);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  align-items: start;
+  gap: 0.9rem;
 }
-.sd-finding[data-status="ok"] {
-  border-inline-start-color: var(--ok);
+.sd-findings > * {
+  min-width: 0;
 }
-.sd-finding[data-status="warn"] {
-  border-inline-start-color: var(--warn);
-}
-.sd-finding[data-status="risk"] {
-  border-inline-start-color: var(--risk);
+.sd-finding {
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  font-size: 0.875rem;
 }
 .sd-finding > * {
   margin-block-start: 0;
@@ -611,38 +732,51 @@ Use the accent edge only when the status matters; the badge and edge carry the s
 .sd-finding-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--s2);
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.35rem 0.5rem;
 }
 .sd-finding-head h3 {
-  flex: 1 1 10rem;
+  font-size: 1rem;
+  flex: 0 1 auto;
   min-width: 0;
 }
 .sd-facts {
   display: grid;
   gap: 0;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 .sd-facts > div {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--s1) var(--s2);
-  padding: var(--s2) 0;
+  gap: 0.125rem 0.5rem;
+  padding: 0.3rem 0;
 }
 .sd-facts > div + div {
   border-top: 1px solid var(--border);
 }
 .sd-facts dt {
   color: var(--muted);
-  flex: 1 1 6.5rem;
+  flex: 0 1 6rem;
   min-width: 0;
 }
 .sd-facts dd {
   font-weight: 600;
-  flex: 1.35 1 8rem;
+  flex: 1 1 9rem;
   min-width: 0;
+}
+.sd-explain {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.sd-explain p {
+  max-width: none;
+}
+.sd-explain .sd-key {
+  margin-inline-end: 0.2em;
 }
 .sd-evidence-strip {
   display: grid;
@@ -720,6 +854,52 @@ unconfirmed hypothesis the appearance of verified evidence.
 </div>
 ```
 
+### Narrative finding variant
+
+Use this variant for explanations, diagnoses or reasoning. Highlights should identify a short
+phrase, not the entire paragraph. Put a full trace or long rationale in a disclosure.
+
+```html
+<div class="sd-findings">
+  <article class="sd-surface sd-finding">
+    <div class="sd-finding-head">
+      <h3>Requests slowed down</h3>
+      <span class="sd-status sd-status--pill" data-status="warn">Verify</span>
+    </div>
+    <p class="sd-meta">Illustrative observation · last measurement</p>
+    <div class="sd-explain">
+      <p>
+        <span class="sd-key">Observed:</span> Requests wait for a connection when the pool reaches
+        <strong>48 of 50</strong>.
+      </p>
+      <p>
+        <span class="sd-key">Hypothesis:</span> Slow queries may hold connections longer. The trace
+        in <code>query.log</code> could confirm this.
+      </p>
+      <p><span class="sd-key">Next:</span> Inspect query duration before changing pool settings.</p>
+    </div>
+    <details class="sd-disclosure">
+      <summary>Supporting trace</summary>
+      <div class="sd-disclosure__body"><p>Replace with actual supporting evidence.</p></div>
+    </details>
+  </article>
+  <article class="sd-surface sd-finding">
+    <div class="sd-finding-head">
+      <h3>Old records remain</h3>
+      <span class="sd-status sd-status--pill" data-status="action">Cleanup</span>
+    </div>
+    <p class="sd-meta">Illustrative finding</p>
+    <div class="sd-explain">
+      <p>
+        <span class="sd-key">Cause:</span> The change prevents new records with an empty key, but
+        does not remove existing ones.
+      </p>
+      <p><span class="sd-key">Next:</span> Review the affected records.</p>
+    </div>
+  </article>
+</div>
+```
+
 ## Aligned feature cards and Do/Don't panels
 
 The feature-card markup also uses .sd-facts from the finding-card CSS above. Plain Do/Don't panels
@@ -732,22 +912,33 @@ green when they encode a meaningful judgement, not merely two unrelated alternat
 ```css
 .sd-action-pair {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--s2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: start;
+  gap: 0.625rem;
 }
 .sd-action-pair > div {
   min-width: 0;
-  padding: var(--s3);
+  padding: 0.65rem 0.75rem;
   border: 1px solid var(--border);
-  border-radius: var(--r1);
+  border-radius: 8px;
+  font-size: 0.875rem;
 }
 .sd-action-pair .sd-do {
   background: var(--ok-soft);
-  border-color: var(--ok);
+  border-color: var(--ok-line);
 }
 .sd-action-pair .sd-dont {
   background: var(--risk-soft);
-  border-color: var(--risk);
+  border-color: var(--risk-line);
+}
+.sd-do h3,
+.sd-do h4,
+.sd-dont h3,
+.sd-dont h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  font-weight: 700;
 }
 .sd-do h3,
 .sd-do h4 {
@@ -758,8 +949,13 @@ green when they encode a meaningful judgement, not merely two unrelated alternat
   color: var(--risk);
 }
 .sd-action-pair ul {
-  margin-bottom: 0;
-  font-size: 0.9375rem;
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.sd-action-pair li + li {
+  margin-top: 0.25rem;
 }
 .sd-option-grid {
   display: grid;
@@ -783,8 +979,7 @@ green when they encode a meaningful judgement, not merely two unrelated alternat
   font-size: 0.875rem;
 }
 @media (min-width: 40rem) {
-  .sd-option-grid,
-  .sd-action-pair {
+  .sd-option-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -877,10 +1072,10 @@ inert button or fake checkbox. A functional checklist can use native inputs if t
   border-top: 3px solid var(--accent);
 }
 .sd-state-summary article[data-status="ok"] {
-  border-top-color: var(--ok);
+  border-top-color: var(--ok-line);
 }
 .sd-state-summary article[data-status="warn"] {
-  border-top-color: var(--warn);
+  border-top-color: var(--warn-line);
 }
 .sd-state-summary ul {
   padding: 0;

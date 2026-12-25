@@ -26,11 +26,12 @@ shape/structure demonstrations, not facts.
 }
 .sd-node {
   min-width: 0;
-  padding: var(--s3);
+  padding: 0.6rem 0.8rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--r1);
+  border-radius: var(--r2);
   text-align: center;
+  font-size: 0.875rem;
 }
 .sd-node strong {
   display: block;
@@ -41,8 +42,15 @@ shape/structure demonstrations, not facts.
   margin-top: 0.25rem;
 }
 .sd-node--focus {
-  border-color: var(--accent);
+  border-color: var(--accent-line);
   background: var(--accent-soft);
+}
+.sd-node[data-status] {
+  border-color: var(--tone-line, var(--border));
+  background: var(--tone-soft, var(--surface));
+}
+.sd-node[data-status] > strong {
+  color: var(--tone, var(--text));
 }
 .sd-connector {
   display: flex;
@@ -89,7 +97,7 @@ shape/structure demonstrations, not facts.
 }
 .sd-timeline > li {
   position: relative;
-  padding: 0 0 var(--s4) var(--s4);
+  padding: 0 0 0.8rem 0.9rem;
   max-width: none;
   margin: 0;
 }
@@ -99,19 +107,26 @@ shape/structure demonstrations, not facts.
 .sd-timeline > li::before {
   position: absolute;
   content: "";
-  width: 0.65rem;
-  height: 0.65rem;
+  width: 0.75rem;
+  height: 0.75rem;
   border-radius: 50%;
-  left: -0.99rem;
-  top: 0.4rem;
-  background: var(--accent);
+  left: calc(-0.6rem - 0.375rem - 1px);
+  top: 0.3rem;
+  background: var(--tone-mark, var(--neutral-mark));
   border: 2px solid var(--surface);
 }
 .sd-timeline time {
   display: block;
-  font-size: 0.875rem;
-  color: var(--muted);
+  font-size: 0.8125rem;
+  color: var(--accent);
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
+}
+.sd-timeline > li > p {
+  font-size: 0.875rem;
+}
+.sd-timeline > li > strong {
+  font-size: 0.9375rem;
 }
 .sd-svg {
   width: 100%;
@@ -196,22 +211,34 @@ example.
 ## Timeline
 
 Use chronological order, explicit dates or labels, and show the distinction between planned and
-actual. Equal gaps here indicate ordering, not equal elapsed times.
+actual. Use neutral dots for ordinary events (including most commits), blue for a meaningful
+informational change, red for actual errors, amber for caution or verification, orange for open
+work, and green only for a verified successful outcome. Use data-status from base.md. The text must
+identify the event type even when the colored dot cannot be seen. Equal gaps here indicate ordering,
+not equal elapsed times.
 
 ```html
 <figure>
   <ol class="sd-timeline">
-    <li>
-      <time datetime="2026-01-01">1 Jan</time><strong>Baseline collected</strong>
-      <p>Record the existing state.</p>
+    <li data-status="neutral">
+      <time datetime="2026-01-01">1 Jan</time><strong>Baseline recorded</strong>
+      <p class="sd-small">Ordinary observation.</p>
     </li>
-    <li>
+    <li data-status="info">
       <time datetime="2026-01-08">8 Jan</time><strong>Change introduced</strong>
-      <p>Explain the change.</p>
+      <p class="sd-small">New configuration recorded.</p>
     </li>
-    <li>
-      <time datetime="2026-01-20">20 Jan (planned)</time><strong>Review</strong>
-      <p>State the planned evaluation.</p>
+    <li data-status="risk">
+      <time datetime="2026-01-10">10 Jan</time><strong>Error observed</strong>
+      <p class="sd-small">The validation check failed.</p>
+    </li>
+    <li data-status="warn">
+      <time datetime="2026-01-12">12 Jan</time><strong>Verification pending</strong>
+      <p class="sd-small">The fix has not been confirmed.</p>
+    </li>
+    <li data-status="ok">
+      <time datetime="2026-01-20">20 Jan</time><strong>Resolution verified</strong>
+      <p class="sd-small">Validation passed.</p>
     </li>
   </ol>
   <figcaption>Illustrative timeline, ordered by date, not time-scaled.</figcaption>
@@ -328,9 +355,12 @@ as a quantitative simulation unless explicitly requested and backed by defined r
 ## Branching decision flow
 
 Use a decision question plus labeled alternatives, not an unlabeled fan-out. Each path has an
-explicit condition and outcome. A flexible HTML layout reflows from a split on wide screens to
-independently readable branches on phones. Keep the branch labels visible in both modes. For deeper
-trees repeat the pattern or choose fit-for-purpose SVG connectors; avoid a huge fixed canvas.
+explicit condition and outcome. Use the shared node data-status treatments from the first section to
+distinguish a meaningful error, caution, action, success or information state. Keep ordinary nodes
+neutral; color should identify a relationship, not simply decorate every box. A flexible HTML layout
+reflows from a split on wide screens to independently readable branches on phones. Keep the branch
+labels visible in both modes. For deeper trees repeat the pattern or choose fit-for-purpose SVG
+connectors; avoid a huge fixed canvas.
 
 ```css
 .sd-decision-tree {
@@ -370,14 +400,6 @@ trees repeat the pattern or choose fit-for-purpose SVG connectors; avoid a huge 
   font-weight: 650;
   text-align: center;
   color: var(--muted);
-}
-.sd-branch .sd-node[data-status="ok"] {
-  border-color: var(--ok);
-  background: var(--ok-soft);
-}
-.sd-branch .sd-node[data-status="warn"] {
-  border-color: var(--warn);
-  background: var(--warn-soft);
 }
 .sd-down {
   color: var(--muted);
@@ -646,14 +668,14 @@ an elapsed-time scale.
   color: var(--risk);
   border-color: var(--risk);
 }
-.sd-timeline > li[data-state="done"]::before {
-  background: var(--ok);
+.sd-timeline > li[data-state="done"]:not([data-status])::before {
+  background: var(--ok-mark);
 }
-.sd-timeline > li[data-state="pending"]::before {
-  background: var(--warn);
+.sd-timeline > li[data-state="pending"]:not([data-status])::before {
+  background: var(--warn-mark);
 }
-.sd-timeline > li[data-state="blocked"]::before {
-  background: var(--risk);
+.sd-timeline > li[data-state="blocked"]:not([data-status])::before {
+  background: var(--risk-mark);
 }
 .sd-timeline > li[data-state="planned"]::before {
   background: var(--surface);

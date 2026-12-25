@@ -1,10 +1,12 @@
 # Optional page compositions
 
-Each composition starts with a grounded answer. First choose an information order below, then a
-layout treatment from the additional compositions further down. Use a combination that fits the
-actual relationships; the component library is not a checklist. Treat these as recipes, not fixed
-required section orders. Reorder, omit, merge or add elements when the material calls for it. Avoid
-a generic hero plus identical cards. Use the base shell and component CSS from the relevant
+Each composition starts with a grounded answer. In a visual explanation, prioritize the main figure
+over dense tables, long introductory context and the TOC. The title identifies the subject; put a
+short conclusion and actual visual in the first useful screen. First choose an information order
+below, then a layout treatment from the additional compositions further down. Use a combination that
+fits the actual relationships; the component library is not a checklist. Treat these as recipes, not
+fixed required section orders. Reorder, omit, merge or add elements when the material calls for it.
+Avoid a generic hero plus identical cards. Use the base shell and component CSS from the relevant
 references. Prefer the smallest composition that answers the user's whole question.
 
 ## 1. Concept explainer
@@ -137,7 +139,7 @@ patterns. The following shows a layout contract, not fixed sections or content t
     <!-- An appropriate full-width comparison, figure or chart. -->
   </div>
   <div class="sd-stack">
-    <!-- A state list, cause summary or relevant secondary measurement. -->
+    <!-- A small state list, cause summary or relevant secondary measurement. -->
   </div>
 </section>
 <section>
@@ -229,7 +231,7 @@ locally.
   <h2>Findings at a glance</h2>
   <!-- Compact state summary, aligned table, or brief labeled index. -->
 </section>
-<section class="sd-auto-grid">
+<section class="sd-findings">
   <!-- Independent finding cards with their own mini composition:
        decision or status, relevant facts, one visual or action, optional disclosure. -->
 </section>

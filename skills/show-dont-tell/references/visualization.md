@@ -72,3 +72,13 @@ organize content. Only build calculators, real simulations or live computations 
 Illustrative animations can show existing steps or state transitions, not invent an executable
 model. Never require animation to see the conclusion, and respect reduced motion. Every figure needs
 a meaningful caption or nearby explanatory heading.
+
+## Semantic encoding
+
+A data mark can encode magnitude by length, position or area and a distinct categorical state by
+color. Only add that second channel when the category is real, relevant and explicitly labeled. Do
+not turn an unordered single numeric series into a rainbow. Use the base roles for status-aware
+charts and diagrams, and distinguish historical severity from present status when needed. For a
+single comparison without a second variable, keep the same blue mark. Use neutral dots for routine
+timeline events; color only meaningful changes, warnings, actual errors, outstanding work or
+verified resolutions.

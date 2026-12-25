@@ -30,11 +30,15 @@ problems, research, comparisons, decisions, processes, and concepts.
   clipped content, zooming to read, or hover-only interactions. Reflow at larger widths. A wide
   table, code sample or genuinely wide drawing may scroll within its own bounded area. Never hide
   overflow as a substitute for fixing layout.
-- **Overview then depth:** start with the actual answer or primary visual in the first viewport.
-  Follow with the explanation and its evidence. Put secondary detail, long passages, code, logs, and
-  raw data into clearly labeled, initially closed disclosure sections, at most two nested disclosure
-  levels. Keep critical caveats, essential evidence, and actionable warnings visible. Do not discard
-  material facts to make the page shorter.
+- **Overview then depth:** lead with a compact title, the actual answer and the primary visual as
+  early as possible. A chart, diagram or comparison should normally be the strongest visual element;
+  do not bury it under a long introductory essay, contents block, duplicate table or oversized
+  routine caveat. Follow with the explanation and its evidence. Put secondary detail, long passages,
+  code, logs, and raw data into clearly labeled, initially closed disclosure sections, at most two
+  nested disclosure levels. Keep critical caveats, essential evidence, and actionable warnings
+  visible. Do not discard material facts to make the page shorter; move detailed evidence and
+  rationale behind disclosure rather than repeating the same explanation in multiple visible
+  components.
 - **One light visual identity:** use the shared tokens in `templates/base.md`, system fonts, compact
   composition, meaningful visual hierarchy, and semantic status colors with explicit labels. No
   theme switcher, dark mode, decorative badges, cover hero, or decorative animation. Use ordinary
@@ -66,7 +70,10 @@ problems, research, comparisons, decisions, processes, and concepts.
    create your own when a different visual would explain better. Reuse the internal composition of a
    suitable component, not just its outer card. Use different structures for measured changes,
    decisions, findings and mechanisms; a generic heading-and-paragraph card is only one option. Keep
-   the same design tokens and mobile behavior either way.
+   the same design tokens and mobile behavior either way. For multiple findings, prefer the
+   responsive card grid; use inline labeled prose for explanations and fact rows only for short
+   atomic values. Keep status labels compact. Use semantic colors consistently and reserve prominent
+   visual emphasis for the main result, not routine caveats.
 4. Compose a complete document. Use CSS layouts, HTML, native SVG and inline JavaScript as
    appropriate; ensure any dynamic labels, values and states agree with the underlying content.
    Escape project/user/source text before placing it into HTML, attributes, SVG or JS; use text

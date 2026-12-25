@@ -60,3 +60,20 @@ something the reader needs; it is not a styling requirement. Long supporting tex
 nearby disclosure. Do not repeat the same conclusion word-for-word across a headline, card, chart
 caption and summary. Use a short paragraph when the subject genuinely needs nuance rather than
 turning prose into decorative fragments.
+
+## Visual salience and compact composition
+
+Choose the dominant visual according to the user's actual question, then build the page around it.
+At the opening, aim for a short topic title, one concise result, and the main figure or core
+comparison; the precise order may vary with the subject. If a table merely repeats an early ranking
+or status overview, move it after the visual or into supporting detail. A TOC is optional and
+belongs after the opening evidence unless it is genuinely needed first. Warnings that change the
+decision must stay visible; a routine caveat should be a concise, quiet note next to the relevant
+claim, not a large hero-sized accent panel.
+
+Use visible type contrast for scanning: normal-weight prose; short bold key values; blue semantic
+labels; muted metadata; inline code for identifiers; occasional subtle highlight. Do not bold
+complete paragraphs. Do not impose a fixed word quota or omit important context; instead make the
+overview independently useful and fold deeper rationale, verbose evidence, alternate interpretations
+and implementation details. Avoid duplicating a failure description, action, and caveat across the
+table, card, figure caption and bottom line.
