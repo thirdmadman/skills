@@ -285,10 +285,12 @@ note or adjacent caption. Do not let routine caveats compete with the primary ch
 
 ## Key metrics
 
-Use measured values only, with units, period, denominator or benchmark as appropriate. Keep the
-value visually dominant and its short label legible. Do not insert a mini paragraph inside a KPI;
-link or disclose the detailed explanation separately. Only use status color for known semantic
-significance. This example is invented to illustrate structure, not data to reuse.
+A metric strip is optional. Give a card only to a decision-relevant measured value; move dates,
+scope, retention rules and other context into a short shared metadata line when they are not metrics
+being compared. Keep labels and qualifiers compact. Do not repeat the same number in a headline, KPI
+and primary chart unless it helps interpretation. The base uses flexible rows with a balanced
+five-card layout at intermediate widths. Other card counts can wrap without stranded empty columns;
+adapt the composition if a final row looks disproportionate. The values below are illustrative.
 
 ```html
 <dl class="sd-metrics">
@@ -699,11 +701,13 @@ Use equal conditions and units.
 A finding card is a small composition, not a paragraph with a border. Use .sd-findings as the parent
 for comparable cards so they sit side by side only when their actual width allows it. Use .sd-facts
 for short atomic values; never place prose, explanations or multi-sentence paragraphs in a
-definition-list value. Use .sd-explain with inline semantic labels for such material. Default to
-normal font weight and highlight only specific facts. Put the result in the title or status; use
-independent fact rows for discrete attributes, a focused callout for an exception, and a disclosure
-for long rationale or logs. A card may omit any of these parts. Keep key meaning visible. Prefer a
-neutral card edge; use the status badge or a focused callout to carry semantic color.
+definition-list value. Use .sd-explain with inline semantic labels for such material. A count such
+as "48 of 50" belongs in a fact row; a sentence explaining why requests wait belongs in prose.
+Values are normal weight by default; mark only key numbers or short phrases with strong. Put the
+result in the title or status; use independent fact rows for discrete attributes, a focused callout
+for an exception, and a disclosure for long rationale or logs. A card may omit any of these parts.
+Keep key meaning visible. Prefer a neutral card edge; use the status badge or a focused callout to
+carry semantic color.
 
 ```css
 .sd-findings {
@@ -762,7 +766,7 @@ neutral card edge; use the status badge or a focused callout to carry semantic c
   min-width: 0;
 }
 .sd-facts dd {
-  font-weight: 600;
+  font-weight: 400;
   flex: 1 1 9rem;
   min-width: 0;
 }
@@ -809,20 +813,13 @@ neutral card edge; use the status badge or a focused callout to carry semantic c
   <dl class="sd-facts">
     <div>
       <dt>Connections</dt>
-      <dd>48 of 50</dd>
-    </div>
-    <div>
-      <dt>Impact</dt>
-      <dd>Requests wait for a connection</dd>
-    </div>
-    <div>
-      <dt>Cause</dt>
-      <dd>Not yet established</dd>
+      <dd><strong>48 of 50</strong></dd>
     </div>
   </dl>
-  <aside class="sd-callout" data-status="warn">
-    <strong>Next action</strong> · Inspect slow queries before changing pool limits.
-  </aside>
+  <div class="sd-explain">
+    <p><span class="sd-key">Impact:</span> Requests wait for a connection; cause not confirmed.</p>
+    <p><span class="sd-key">Next:</span> Inspect slow queries before changing pool limits.</p>
+  </div>
   <details class="sd-disclosure">
     <summary>Diagnostic evidence</summary>
     <div class="sd-disclosure__body">

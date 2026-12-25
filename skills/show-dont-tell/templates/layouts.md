@@ -87,11 +87,14 @@ Use for a workflow, troubleshooting, cause-and-effect, or plan.
 
 Use for an audit, investigation, research or metric report.
 
-- Verdict or central finding; contextual metrics only when facts warrant them.
-- Strongest evidence in an appropriate chart, comparison or mechanism diagram.
-- Relevant additional findings with status, limits, and sources.
-- Details: supporting tables, code, data and assumptions.
-- Next steps/recommendations only if appropriate.
+- Compact verdict followed immediately by the strongest evidence; put secondary metrics alongside or
+  after the figure rather than making them a mandatory first screen.
+- One main finding index: a board for short dispositions/actions OR cards for deeper explanations.
+  If a chart already names the findings, the index adds action or causal context instead of
+  repeating occurrence counts and descriptions. Fold lengthy per-item evidence under its owner.
+- Add a mechanism or timeline only when it explains a distinct relationship or change.
+- Details: supporting tables, code, data, assumptions and sources. If the index already contains
+  next actions, omit a separate bottom-line section.
 
 ```html
 <header>
@@ -130,21 +133,18 @@ patterns. The following shows a layout contract, not fixed sections or content t
   <h1>What matters right now</h1>
   <p>One grounded conclusion with its most important condition.</p>
 </header>
-<section class="sd-metrics">
-  <!-- Relevant KPI, trend or progress variants only. -->
-</section>
 <section class="sd-split">
   <div>
     <h2>Primary evidence</h2>
     <!-- An appropriate full-width comparison, figure or chart. -->
   </div>
   <div class="sd-stack">
-    <!-- A small state list, cause summary or relevant secondary measurement. -->
+    <!-- Distinct secondary evidence or compact metrics; omit if unnecessary. -->
   </div>
 </section>
 <section>
-  <h2>What to do next</h2>
-  <!-- State summary or task pattern, if actions are relevant. -->
+  <h2>Findings and actions</h2>
+  <!-- One main board OR finding-card collection, if the primary evidence does not already own them. -->
 </section>
 <details class="sd-disclosure">
   <summary>Supporting evidence and context</summary>

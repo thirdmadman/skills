@@ -30,15 +30,17 @@ problems, research, comparisons, decisions, processes, and concepts.
   clipped content, zooming to read, or hover-only interactions. Reflow at larger widths. A wide
   table, code sample or genuinely wide drawing may scroll within its own bounded area. Never hide
   overflow as a substitute for fixing layout.
-- **Overview then depth:** lead with a compact title, the actual answer and the primary visual as
-  early as possible. A chart, diagram or comparison should normally be the strongest visual element;
-  do not bury it under a long introductory essay, contents block, duplicate table or oversized
-  routine caveat. Follow with the explanation and its evidence. Put secondary detail, long passages,
-  code, logs, and raw data into clearly labeled, initially closed disclosure sections, at most two
-  nested disclosure levels. Keep critical caveats, essential evidence, and actionable warnings
-  visible. Do not discard material facts to make the page shorter; move detailed evidence and
-  rationale behind disclosure rather than repeating the same explanation in multiple visible
-  components.
+- **Overview then depth:** open with the answer and the primary evidence, not a report preamble. Aim
+  for a compact topic title and one short takeaway, then the primary figure or decision. Essential
+  warnings stay visible near the affected claim. Secondary context, detailed proof, logs, code and
+  raw data go into labeled, initially closed disclosures (at most two levels). Preserve all material
+  facts; reduce repetition rather than deleting information.
+- **One home per finding:** choose one main component that owns each finding, including its result,
+  status and next action. A chart may own the magnitude while a companion list owns the actions;
+  neither should repeat the other's explanation. For multiple findings choose a compact board OR
+  finding cards as the main index. If both are genuinely useful, make the board a short linked index
+  or put detailed cards behind disclosure. A final recap is unnecessary if actions are already
+  clear. Every visible section must add a distinct insight, comparison, decision or relationship.
 - **One light visual identity:** use the shared tokens in `templates/base.md`, system fonts, compact
   composition, meaningful visual hierarchy, and semantic status colors with explicit labels. No
   theme switcher, dark mode, decorative badges, cover hero, or decorative animation. Use ordinary
@@ -61,19 +63,18 @@ problems, research, comparisons, decisions, processes, and concepts.
    synthesize the relevant preceding discussion and decisions, favoring the latest decisions over
    superseded ones. Ask only if a material ambiguity would change the answer. Use available
    authorized sources if facts are missing; otherwise state what is unknown.
-2. Decide what the reader should understand immediately, what explanation is necessary, and what
-   belongs behind disclosure. Choose a visual representation that conveys the actual relationship,
-   magnitude or sequence, not a collection of generic text cards. Give each figure a clear purpose.
-3. Read [the base HTML and design system](templates/base.md). Read only the additional guides needed
-   for the chosen content, using the routing table below. Treat examples as reusable starting
-   points, not constraints. Prefer reusing or adapting a suitable pattern when it saves effort;
-   create your own when a different visual would explain better. Reuse the internal composition of a
-   suitable component, not just its outer card. Use different structures for measured changes,
-   decisions, findings and mechanisms; a generic heading-and-paragraph card is only one option. Keep
-   the same design tokens and mobile behavior either way. For multiple findings, prefer the
-   responsive card grid; use inline labeled prose for explanations and fact rows only for short
-   atomic values. Keep status labels compact. Use semantic colors consistently and reserve prominent
-   visual emphasis for the main result, not routine caveats.
+2. Plan the reading order before markup: primary answer/evidence → distinct supporting insight →
+   detail on demand. Assign each key claim, number, action and qualification a home. Choose only the
+   components that convey those things. Make the primary visual the first substantive block after
+   the takeaway; place secondary KPIs or metadata beside or after it unless they are the answer.
+   Skip a TOC, metric strip, status board, timeline or recap when it adds no new information.
+3. Read [the base HTML and design system](templates/base.md) and only the relevant references below.
+   Reuse or adapt a suitable pattern, or invent a better one with the shared tokens. The examples
+   are alternatives, not a checklist. Use fact rows for atomic values (a count, date, version,
+   state); use normal-weight labeled prose for causes, reasoning, qualifications and actions.
+   Highlight only the decisive phrase or value, not the entire sentence. Balance metric rows at
+   narrow widths. Use the available width for multi-stage diagrams; separate observed processes from
+   proposed interventions. Preserve event order, branch direction, units and uncertainty.
 4. Compose a complete document. Use CSS layouts, HTML, native SVG and inline JavaScript as
    appropriate; ensure any dynamic labels, values and states agree with the underlying content.
    Escape project/user/source text before placing it into HTML, attributes, SVG or JS; use text

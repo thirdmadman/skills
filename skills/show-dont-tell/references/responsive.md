@@ -45,7 +45,9 @@ make final states visible under reduced motion.
 
 - Use the smallest readable arrangement for the content. A compact KPI can share a row with another
   short KPI if both fit, but a finding with facts and actions usually needs a full phone-width card.
-  Do not force two narrow columns just because the desktop example uses two.
+  Do not force two narrow columns just because the desktop example uses two. Let metric rows fill
+  their width; avoid a lone small tile next to unused columns. The base handles five metrics as
+  three plus two at suitable widths; omit a low-value metric before adding more layout chrome.
 - Use compact status words (Verify, Cleanup, Closed, Monitor). Let them wrap at word boundaries when
   needed; never split an ordinary word merely to fit a pill. Reserve sufficient width for the status
   column, or use the responsive board pattern instead of a dense table. A title and its status may
@@ -72,5 +74,6 @@ make final states visible under reduced motion.
   stretch the shorter panel to fill the taller one. Reset headings and list margins locally so
   browser defaults never add unexplained top or bottom space.
 - Keep the first viewport useful at 320–600px. Do not place lengthy preambles, full status tables,
-  secondary caveats or a navigation menu before the primary figure by default. Move detailed context
-  down or behind disclosure, without losing any material fact.
+  secondary caveats or a navigation menu before the primary figure by default. Unless metrics are
+  the primary answer, put them beside or below that figure. Move detailed context down or behind
+  disclosure, without losing any material fact.

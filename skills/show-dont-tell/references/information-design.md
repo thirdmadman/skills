@@ -51,6 +51,22 @@ they change. Keep interaction optional for understanding unless the user explici
 interactive model. A long page benefits from a short anchor TOC, not a permanently large mobile
 header.
 
+## Choose, then compose
+
+Assign ownership before writing: a heading owns the answer; a chart owns measured differences; a
+board or finding card owns the finding's disposition and action; a mechanism diagram owns causal
+relationships; a timeline owns meaningful changes over time. Use only the owners the question needs.
+A short label or cross-link is useful repetition; repeating the rationale or action is not.
+
+- If a chart plus a board answers a status question, put longer diagnoses in disclosures on the
+  corresponding rows or in linked details. If cards already convey status and action, skip the
+  separate board or reduce it to a one-line-per-item index. Neither pattern is mandatory.
+- A recap should supply a new decision or consolidated action order, not repeat earlier action
+  lists. Do not attach prominent counts to unrelated categories just to fill a metric or summary
+  grid.
+- Keep the source list findable with short source labels and links. Fold lengthy source inventories
+  or excerpts, while keeping enough visible attribution to locate material claims.
+
 ## Component-level reading order
 
 Inside an information card, lead with its actual finding or result. Show relevant value, short
@@ -72,8 +88,9 @@ decision must stay visible; a routine caveat should be a concise, quiet note nex
 claim, not a large hero-sized accent panel.
 
 Use visible type contrast for scanning: normal-weight prose; short bold key values; blue semantic
-labels; muted metadata; inline code for identifiers; occasional subtle highlight. Do not bold
-complete paragraphs. Do not impose a fixed word quota or omit important context; instead make the
-overview independently useful and fold deeper rationale, verbose evidence, alternate interpretations
-and implementation details. Avoid duplicating a failure description, action, and caveat across the
+labels; muted metadata; inline code for identifiers; occasional subtle highlight. Body text remains
+normal weight even if it is accidentally placed in a definition list. Do not bold complete
+paragraphs. Do not impose a fixed word quota or omit important context; instead make the overview
+independently useful and fold deeper rationale, verbose evidence, alternate interpretations and
+implementation details. Avoid duplicating a failure description, action, and caveat across the
 table, card, figure caption and bottom line.

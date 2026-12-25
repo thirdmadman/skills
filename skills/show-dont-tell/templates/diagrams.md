@@ -24,6 +24,24 @@ shape/structure demonstrations, not facts.
   align-items: stretch;
   margin: 0;
 }
+.sd-stages {
+  display: grid;
+  gap: var(--s2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sd-stages > li {
+  margin: 0;
+  max-width: none;
+  text-align: start;
+}
+.sd-stages .sd-stage-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
 .sd-node {
   min-width: 0;
   padding: 0.6rem 0.8rem;
@@ -160,7 +178,35 @@ shape/structure demonstrations, not facts.
 Vertical on a phone, horizontal on a wider screen. Use verb labels rather than unexplained arrows,
 never hide an important branch. Reflow to vertical if node text would become too compressed. Add or
 remove nodes and matching columns according to the actual mechanism; the three-node grid is only an
-example.
+example. For a longer sequential mechanism, group meaningful phases in ordered, responsive stage
+cards instead of stacking many centered boxes and arrows. Use explicit stage numbers and text
+describing transitions; keep arrows for actual dependencies or branches. The stages example below
+uses available width without forcing tiny labels or implying parallel execution.
+
+```html
+<figure>
+  <ol class="sd-stages">
+    <li class="sd-node">
+      <span class="sd-stage-label">1 · Input</span>
+      <strong>Receive request</strong>
+      <p>Pass the submitted fields to validation.</p>
+    </li>
+    <li class="sd-node" data-status="info">
+      <span class="sd-stage-label">2 · Check</span>
+      <strong>Validate fields</strong>
+      <p>Only valid requests continue to storage.</p>
+    </li>
+    <li class="sd-node">
+      <span class="sd-stage-label">3 · Output</span>
+      <strong>Store records</strong>
+      <p>Return the stored result.</p>
+    </li>
+  </ol>
+  <figcaption>
+    Illustrative sequence for valid requests. Invalid requests stop at stage 2.
+  </figcaption>
+</figure>
+```
 
 ```html
 <figure>
@@ -210,12 +256,13 @@ example.
 
 ## Timeline
 
-Use chronological order, explicit dates or labels, and show the distinction between planned and
-actual. Use neutral dots for ordinary events (including most commits), blue for a meaningful
-informational change, red for actual errors, amber for caution or verification, orange for open
-work, and green only for a verified successful outcome. Use data-status from base.md. The text must
-identify the event type even when the colored dot cannot be seen. Equal gaps here indicate ordering,
-not equal elapsed times.
+Sort by actual date AND time, including events on the same day. If exact ordering is unknown, group
+the events rather than invent a sequence. Use explicit dates or labels and separate planned or
+predicted events from actual events. Use neutral dots for ordinary events (including most commits),
+blue for a meaningful informational change, red for actual errors, amber for caution or
+verification, orange for open work, and green only for a verified successful outcome. Use
+data-status from base.md. The text must identify the event type even when the colored dot cannot be
+seen. Equal gaps here indicate ordering, not equal elapsed times.
 
 ```html
 <figure>
@@ -359,16 +406,19 @@ explicit condition and outcome. Use the shared node data-status treatments from 
 distinguish a meaningful error, caution, action, success or information state. Keep ordinary nodes
 neutral; color should identify a relationship, not simply decorate every box. A flexible HTML layout
 reflows from a split on wide screens to independently readable branches on phones. Keep the branch
-labels visible in both modes. For deeper trees repeat the pattern or choose fit-for-purpose SVG
-connectors; avoid a huge fixed canvas.
+labels visible in both modes. Show a split only where paths actually diverge and merge only if they
+truly reconverge. For longer mechanisms, use a compact stage overview plus a focused branch or
+fit-for-purpose SVG. Keep a proposed remedy outside the observed process diagram, or mark it
+explicitly as a separate intervention; never show it as an automatic next step.
 
 ```css
 .sd-decision-tree {
   display: grid;
   gap: 0;
   justify-items: center;
-  max-width: 46rem;
+  max-width: 52rem;
   margin-inline: auto;
+  container-type: inline-size;
 }
 .sd-decision-tree > .sd-node {
   width: min(100%, 24rem);
@@ -408,7 +458,7 @@ connectors; avoid a huge fixed canvas.
   font-size: 1.25rem;
   padding-block: 0.25rem;
 }
-@media (min-width: 40rem) {
+@container (min-width: 36rem) {
   .sd-branch-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     position: relative;

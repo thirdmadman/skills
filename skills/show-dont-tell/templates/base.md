@@ -327,7 +327,19 @@ where content needs it. Default to light only.
         min-width: 0;
       }
       .sd-metrics {
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+        display: flex;
+        flex-wrap: wrap;
+        container-type: inline-size;
+        gap: var(--s3);
+      }
+      .sd-metrics > * {
+        flex: 1 1 min(100%, 8rem);
+      }
+      /* Five items: prefer 3 + 2 over 4 + 1 at intermediate component widths. */
+      @container (min-width: 29rem) and (max-width: 43rem) {
+        .sd-metrics:has(> :nth-child(5):last-child) > * {
+          flex-basis: max(8rem, 26%);
+        }
       }
       .sd-surface {
         padding: var(--s4);
