@@ -363,9 +363,9 @@ For genuine multi-column data, keep a table, not one long card per row. For stat
 with just a few fields, prefer the responsive board pattern below, which stacks on phones without a
 horizontal scroll. Use compact status labels such as Verify, Cleanup or Closed; put nuance in the
 action field. Never put a sentence in a pill. Use .sd-cell-status for the status column and
-.sd-cell-id for short identifiers. Use bounded scrolling for wide tables. Use a bounded scroller
-when wide, and provide important comparisons above it. The wide modifier is optional and should be
-used only when the data needs it.
+.sd-cell-id for short identifiers. Use a bounded scroller for wide tables and provide important
+comparisons above it. Always use a `div` as the scroll container for a table, never a paragraph. The
+wide modifier is optional and should be used only when the data needs it.
 
 ```html
 <p class="sd-small">Scroll horizontally if the full table is wider than the screen.</p>

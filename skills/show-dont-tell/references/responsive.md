@@ -13,8 +13,9 @@ support common portrait 360–430 px and wide screens. Do not shrink the entire 
   Preserve the comparison's category order. Prefer horizontal bars for long labels, with values
   outside the bar.
 - Constrain genuinely wide data tables and preformatted snippets to a local `.sd-scroll` wrapper;
-  add a visible "Scroll horizontally for more" hint when applicable. Do not use body overflow
-  hiding, clipping, or a globally fixed canvas.
+  add a visible "Scroll horizontally for more" hint when applicable. Always use a `div` wrapper for
+  tables, never a `p`; HTML parsing closes paragraphs before a table and breaks containment. Do not
+  use body overflow hiding, clipping, or a globally fixed canvas.
 - Dense tables: keep the key comparison visible above, optionally use a compact mobile summary, then
   the full table in a bounded scroller. Do not discard columns or hide a material caveat.
 

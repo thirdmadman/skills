@@ -127,10 +127,20 @@ choosing a form.
   font-size: 0.875rem;
 }
 .sd-legend li {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
   gap: 0.4rem;
+  max-width: 100%;
+  min-width: 0;
   margin: 0;
+}
+.sd-legend li > span:not(.sd-swatch) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sd-legend .sd-swatch {
+  margin-top: 0.3em;
 }
 .sd-swatch {
   width: 0.8rem;
@@ -271,7 +281,9 @@ of the compact plot or supply a specifically designed wide variant.
 ## Proportions
 
 Use a shared 100% scale for parts of the same whole. Display labels and exact values in a wrapped
-legend outside the bar. If the whole is unknown, use bars or textual categories instead.
+legend outside the bar. Each legend item has exactly two children: the color swatch and one text
+wrapper containing the label, value, optional description and any inline formatting. If the whole is
+unknown, use bars or textual categories instead.
 
 ```html
 <figure class="sd-chart">
@@ -282,9 +294,12 @@ legend outside the bar. If the whole is unknown, use bars or textual categories 
     <span style="--v:10;--series:var(--risk)"></span>
   </div>
   <ul class="sd-legend">
-    <li><span class="sd-swatch" style="--series:var(--ok)"></span>Successful 70%</li>
-    <li><span class="sd-swatch" style="--series:var(--warn)"></span>Retried 20%</li>
-    <li><span class="sd-swatch" style="--series:var(--risk)"></span>Failed 10%</li>
+    <li>
+      <span class="sd-swatch" style="--series:var(--ok)"></span
+      ><span><strong>Successful</strong> 70%</span>
+    </li>
+    <li><span class="sd-swatch" style="--series:var(--warn)"></span><span>Retried 20%</span></li>
+    <li><span class="sd-swatch" style="--series:var(--risk)"></span><span>Failed 10%</span></li>
   </ul>
   <figcaption>Illustrative distribution; denominator: all responses.</figcaption>
 </figure>
@@ -472,9 +487,14 @@ legend CSS from the first chart section along with this pattern.
       <div class="sd-donut-hole" aria-hidden="true"><strong>100</strong><span>responses</span></div>
     </div>
     <ul class="sd-legend">
-      <li><span class="sd-swatch" style="--series:var(--ok)"></span>Successful · 70%</li>
-      <li><span class="sd-swatch" style="--series:var(--warn)"></span>Retried · 20%</li>
-      <li><span class="sd-swatch" style="--series:var(--risk)"></span>Failed · 10%</li>
+      <li>
+        <span class="sd-swatch" style="--series:var(--ok)"></span
+        ><span><strong>Successful</strong> · 70%</span>
+      </li>
+      <li>
+        <span class="sd-swatch" style="--series:var(--warn)"></span><span>Retried · 20%</span>
+      </li>
+      <li><span class="sd-swatch" style="--series:var(--risk)"></span><span>Failed · 10%</span></li>
     </ul>
   </div>
   <figcaption>Illustrative data; each response belongs to one of the three categories.</figcaption>
