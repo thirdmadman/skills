@@ -6,9 +6,9 @@
   viewport. Prefer a specific user-facing headline rather than "Report", a giant cover, or a
   duplicate subtitle. If there is no supported single conclusion, surface the central question and
   alternatives rather than fabricate a winner.
-- **Understanding:** use one primary diagram or comparison directly supporting the takeaway. Add
-  subsequent figures only as they establish a new fact or illuminate a different part. Put the claim
-  and qualifications next to the evidence; a reader should not hunt for the explanation.
+- **Understanding:** lead with the strongest visual evidence. Complement it with other views that
+  answer different questions about the same subject, such as magnitude, cause, sequence or action.
+  Put the claim and qualifications next to the evidence.
 - **Detail on demand:** put long proof, optional derivations, logs, full file lists, citations with
   extensive descriptions, and exhaustive supporting tables in contextually labeled disclosures. The
   source list itself should stay findable and generally visible; long source excerpts can unfold.
@@ -51,46 +51,45 @@ they change. Keep interaction optional for understanding unless the user explici
 interactive model. A long page benefits from a short anchor TOC, not a permanently large mobile
 header.
 
-## Choose, then compose
+## Compose around relationships
 
-Assign ownership before writing: a heading owns the answer; a chart owns measured differences; a
-board or finding card owns the finding's disposition and action; a mechanism diagram owns causal
-relationships; a timeline owns meaningful changes over time. Use only the owners the question needs.
-A short label or cross-link is useful repetition; repeating the rationale or action is not.
+Identify what the reader should be able to compare, trace, decide or understand. Choose a visual
+representation for that relationship before choosing surrounding cards and prose.
 
-- If a chart plus a board answers a status question, put longer diagnoses in disclosures on the
-  corresponding rows or in linked details. If cards already convey status and action, skip the
-  separate board or reduce it to a one-line-per-item index. Neither pattern is mandatory.
-- A recap should supply a new decision or consolidated action order, not repeat earlier action
-  lists. Do not attach prominent counts to unrelated categories just to fill a metric or summary
-  grid.
-- Keep the source list findable with short source labels and links. Fold lengthy source inventories
-  or excerpts, while keeping enough visible attribution to locate material claims.
+- Complementary views may share underlying facts: a chart makes magnitudes comparable, a status
+  board communicates current decisions, and a finding card explains an important cause. Keep each
+  useful view; avoid repeating full explanations or action lists.
+- A concise action recap may help if it consolidates priorities. Do not attach prominent counts to
+  unrelated categories to fill a metric grid.
+- Keep sources findable with short labels and links. Fold lengthy source inventories or excerpts
+  while preserving visible attribution for material claims.
 
 ## Component-level reading order
 
 Inside an information card, lead with its actual finding or result. Show relevant value, short
 status, key attributes, visual comparison or next action as distinct elements rather than embedding
 them in a long paragraph. A fact row, indicator, diagram, or status label should communicate
-something the reader needs; it is not a styling requirement. Long supporting text can stay in a
-nearby disclosure. Do not repeat the same conclusion word-for-word across a headline, card, chart
-caption and summary. Use a short paragraph when the subject genuinely needs nuance rather than
-turning prose into decorative fragments.
+something the reader needs; it is not a styling requirement. Put implementation details, long
+identifiers, diagnostic commands and supporting rationale in a nearby disclosure when they do not
+change the visible decision. A compact finding can show a status, a cause and a next action while
+retaining the full evidence on demand. Use a short paragraph when the subject genuinely needs nuance
+rather than turning prose into decorative fragments.
 
 ## Visual salience and compact composition
 
 Choose the dominant visual according to the user's actual question, then build the page around it.
 At the opening, aim for a short topic title, one concise result, and the main figure or core
-comparison; the precise order may vary with the subject. If a table merely repeats an early ranking
-or status overview, move it after the visual or into supporting detail. A TOC is optional and
-belongs after the opening evidence unless it is genuinely needed first. Warnings that change the
-decision must stay visible; a routine caveat should be a concise, quiet note next to the relevant
-claim, not a large hero-sized accent panel.
+comparison; the precise order may vary with the subject. Use a chart for meaningful quantitative
+comparisons even when exact values also appear in a table or card. Keep the table visible when it
+supports a different task; otherwise disclose it. A TOC is optional and belongs after the opening
+evidence unless it is genuinely needed first. Warnings that change the decision must stay visible; a
+routine caveat should be a concise, quiet note next to the relevant claim, not a large hero-sized
+accent panel.
 
 Use visible type contrast for scanning: normal-weight prose; short bold key values; blue semantic
 labels; muted metadata; inline code for identifiers; occasional subtle highlight. Body text remains
 normal weight even if it is accidentally placed in a definition list. Do not bold complete
 paragraphs. Do not impose a fixed word quota or omit important context; instead make the overview
 independently useful and fold deeper rationale, verbose evidence, alternate interpretations and
-implementation details. Avoid duplicating a failure description, action, and caveat across the
-table, card, figure caption and bottom line.
+implementation details. Avoid duplicating full explanations across components; keep complementary
+visuals and useful short repeated labels.

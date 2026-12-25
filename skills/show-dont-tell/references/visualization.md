@@ -1,7 +1,11 @@
 # Choose the representation
 
-Use the form that matches the information, not the easiest or most decorative form. One figure
-should have one principal purpose; label the actual finding, relationship or mechanism.
+Start with the relationship to communicate, before selecting a component. A visual is useful when it
+makes magnitude, direction, structure, sequence or a difference easier to perceive than a list of
+facts. Use comparable marks for comparable data; a group of cards with numbers does not communicate
+magnitude as clearly as a shared-scale chart. Complement a main figure with explanations and other
+visual perspectives when helpful, even when they share underlying facts. One figure should have one
+principal purpose; label the actual finding, relationship or mechanism.
 
 | Question                                       | Prefer                                                                   | Avoid                                                      |
 | ---------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------- |
@@ -64,8 +68,9 @@ exist, use categories with text. Use color consistently and with a textual cue.
 Use HTML/CSS for flexible labeled nodes, steps and comparisons. Use SVG for shapes and connectors
 that need spatial relationships. If an SVG gets too dense, split it into smaller related figures or
 add a distinct vertical mobile layout. Label arrows with verbs. Indicate what is a grouping versus a
-dependency; show direction and state only if supported. A visual explanation may use plain prose
-when no diagram adds meaning.
+dependency; show direction and state only if supported. Use concise prose for what does not benefit
+from a visual. Put detailed rationale and evidence in disclosure; keep the visual relationship and
+essential interpretation visible.
 
 Nav interactions (details, tabs, filtering, selected scenario) are allowed when they reveal or
 organize content. Only build calculators, real simulations or live computations on explicit request.

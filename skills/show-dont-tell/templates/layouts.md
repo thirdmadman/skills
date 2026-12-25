@@ -2,12 +2,12 @@
 
 Each composition starts with a grounded answer. In a visual explanation, prioritize the main figure
 over dense tables, long introductory context and the TOC. The title identifies the subject; put a
-short conclusion and actual visual in the first useful screen. First choose an information order
-below, then a layout treatment from the additional compositions further down. Use a combination that
-fits the actual relationships; the component library is not a checklist. Treat these as recipes, not
-fixed required section orders. Reorder, omit, merge or add elements when the material calls for it.
-Avoid a generic hero plus identical cards. Use the base shell and component CSS from the relevant
-references. Prefer the smallest composition that answers the user's whole question.
+short conclusion and actual visual in the first useful screen. Identify the relationships to
+visualize first, then choose or combine the layouts below. Use a combination that fits the actual
+relationships; the component library is not a checklist. Treat these as recipes, not fixed required
+section orders. Reorder, omit, merge or add elements when the material calls for it. Avoid a generic
+hero plus identical cards. Use the base shell and component CSS from the relevant references. Prefer
+the smallest composition that answers the user's whole question.
 
 ## 1. Concept explainer
 
@@ -89,12 +89,12 @@ Use for an audit, investigation, research or metric report.
 
 - Compact verdict followed immediately by the strongest evidence; put secondary metrics alongside or
   after the figure rather than making them a mandatory first screen.
-- One main finding index: a board for short dispositions/actions OR cards for deeper explanations.
-  If a chart already names the findings, the index adds action or causal context instead of
-  repeating occurrence counts and descriptions. Fold lengthy per-item evidence under its owner.
-- Add a mechanism or timeline only when it explains a distinct relationship or change.
-- Details: supporting tables, code, data, assumptions and sources. If the index already contains
-  next actions, omit a separate bottom-line section.
+- Pair a meaningful quantitative comparison with status or explanation when both help the reader. A
+  chart, compact board and selected findings can complement one another. Put lengthy per-item
+  evidence behind contextual disclosure; avoid repeating entire explanations.
+- A mechanism or timeline can show the cause or change that the main comparison cannot convey.
+- Keep supporting tables, code, data, assumptions and sources available. Consolidate next actions
+  where doing so improves usability.
 
 ```html
 <header>
@@ -144,7 +144,7 @@ patterns. The following shows a layout contract, not fixed sections or content t
 </section>
 <section>
   <h2>Findings and actions</h2>
-  <!-- One main board OR finding-card collection, if the primary evidence does not already own them. -->
+  <!-- Compact complementary status, explanation or action view; use one or combine as useful. -->
 </section>
 <details class="sd-disclosure">
   <summary>Supporting evidence and context</summary>
@@ -219,7 +219,8 @@ identifiers adjacent to the details they describe.
 
 ## 8. Dense finding index + expandable details
 
-For many independent issues, observations, alternatives or examples, start with a concise index:
+For many independent issues, observations, alternatives or examples, a concise index can follow a
+meaningful primary visualization or act as the overview when no visual relationship is useful:
 status, short finding, and relevant next step or evidence. Follow it with only the findings that
 need more explanation. Avoid repeating a full visible paragraph in both a summary table and its
 detail card. A disclosure can be inside a finding when the reader will benefit from inspecting its

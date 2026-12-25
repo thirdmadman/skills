@@ -51,7 +51,7 @@ shape/structure demonstrations, not facts.
   text-align: center;
   font-size: 0.875rem;
 }
-.sd-node strong {
+.sd-node > strong {
   display: block;
 }
 .sd-node p {
@@ -409,7 +409,9 @@ reflows from a split on wide screens to independently readable branches on phone
 labels visible in both modes. Show a split only where paths actually diverge and merge only if they
 truly reconverge. For longer mechanisms, use a compact stage overview plus a focused branch or
 fit-for-purpose SVG. Keep a proposed remedy outside the observed process diagram, or mark it
-explicitly as a separate intervention; never show it as an automatic next step.
+explicitly as a separate intervention; never connect it to the observed process with an ordinary
+flow arrow. If a connection is needed, label it as a proposed change rather than an automatic next
+step.
 
 ```css
 .sd-decision-tree {

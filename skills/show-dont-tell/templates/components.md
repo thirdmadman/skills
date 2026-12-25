@@ -287,10 +287,11 @@ note or adjacent caption. Do not let routine caveats compete with the primary ch
 
 A metric strip is optional. Give a card only to a decision-relevant measured value; move dates,
 scope, retention rules and other context into a short shared metadata line when they are not metrics
-being compared. Keep labels and qualifiers compact. Do not repeat the same number in a headline, KPI
-and primary chart unless it helps interpretation. The base uses flexible rows with a balanced
-five-card layout at intermediate widths. Other card counts can wrap without stranded empty columns;
-adapt the composition if a final row looks disproportionate. The values below are illustrative.
+being compared. Keep labels and qualifiers compact. A chart compares values; a KPI may repeat a
+central value to make its significance immediately clear. Prefer complementary context over a
+repeated explanation. The base uses flexible rows with a balanced five-card layout at intermediate
+widths. Other card counts can wrap without stranded empty columns; adapt the composition if a final
+row looks disproportionate. The values below are illustrative.
 
 ```html
 <dl class="sd-metrics">
@@ -706,8 +707,10 @@ as "48 of 50" belongs in a fact row; a sentence explaining why requests wait bel
 Values are normal weight by default; mark only key numbers or short phrases with strong. Put the
 result in the title or status; use independent fact rows for discrete attributes, a focused callout
 for an exception, and a disclosure for long rationale or logs. A card may omit any of these parts.
-Keep key meaning visible. Prefer a neutral card edge; use the status badge or a focused callout to
-carry semantic color.
+Keep key meaning visible: a specific finding, its effect or decision, and relevant next action. Move
+supporting file paths, hashes, commit references, long traces, commands and full reasoning into the
+disclosure unless directly needed for understanding or action. A card is not the default container
+for every fact. Prefer a neutral edge; use a status badge or focused callout for semantic color.
 
 ```css
 .sd-findings {
